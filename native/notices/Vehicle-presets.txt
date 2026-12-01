@@ -1,0 +1,11 @@
+GTA VI vehicle interoperability data
+The vehicle-only presets were extracted from the community GTA VI Car Giver
+catalog at https://github.com/Joshhooger/HTOS-web/blob/d25c78ae196f188dc492196cf1eea8650818ed5e/static/gta6-cars/car_library.json .
+The package includes 27 supported configurations. Donor ownership and object
+identifiers were omitted. Vehicle payloads retain their original CRC-32.
+
+Model naming and classifications in the source catalog include information
+from SaveRift contributors (2026), Apache License 2.0:
+https://github.com/SaveRift/SaveRift-Ecosystem/tree/main/ecosystem/plugins/gta-vi/data
+https://www.apache.org/licenses/LICENSE-2.0
+Grand Theft Auto and related marks belong to their respective owners.

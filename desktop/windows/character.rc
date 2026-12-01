@@ -1,0 +1,24 @@
+1 24 "character.manifest"
+1 ICON "character.ico"
+1 VERSIONINFO
+FILEVERSION 0,18,8,0
+PRODUCTVERSION 0,18,8,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "FileDescription", "GTA VI Save Editor"
+   VALUE "FileVersion", "0.18.8"
+   VALUE "OriginalFilename", "GTA VI Save Editor.exe"
+   VALUE "ProductName", "GTA VI Save Editor"
+   VALUE "ProductVersion", "0.18.8"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

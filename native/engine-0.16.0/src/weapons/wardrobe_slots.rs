@@ -1,0 +1,20 @@
+// Wardrobe inventory slots observed in the two supplied save sets.
+&[
+    (0x9fd13851, "Armor torso"),
+    (0x671df70d, "Eyewear"),
+    (0x74b680fb, "Footwear 01"),
+    (0x85fc2386, "Footwear 02"),
+    (0xa037e99f, "Headwear 02"),
+    (0x31ef8d0c, "Headwear 03"),
+    (0x7b3af719, "Lower layer 02"),
+    (0xa94cdcc3, "Necklace"),
+    (0x5f8d7725, "Piercing"),
+    (0x75eb6957, "Undergarments lower"),
+    (0x3edc3c10, "Undergarments upper"),
+    (0x025dd593, "Upper layer 02"),
+    (0xf3c4b861, "Upper layer 03"),
+    (0x106d71ba, "Upper layer 05"),
+    (0x022bd537, "Upper layer 06"),
+    (0x01add2ee, "Wristwear left"),
+    (0x0c065c44, "Wristwear right"),
+]

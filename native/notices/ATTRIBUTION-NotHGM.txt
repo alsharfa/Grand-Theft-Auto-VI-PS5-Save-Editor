@@ -1,0 +1,5 @@
+Source: NotHGM, GTA 6 Hash Database, commit 142d9e6ea41483ddb558f89e67155f9fc57db8d3, MIT (see LICENSE-NotHGM.txt).
+https://github.com/NotHGM/gta6-hash-database/tree/142d9e6ea41483ddb558f89e67155f9fc57db8d3
+Separate source notices for merged dictionary entries appear in THIRD-PARTY-NOTICES-NotHGM.md.
+
+The editor's adapted index selects identifiers, literal/label text and source confidence grades. The public research-save indicator concerns the source's own sample of PlayStation 5 story saves. Collectible progress keys are separate from inventory item IDs. Locally observed asset hashes and the independently supplied labels may have different evidence.

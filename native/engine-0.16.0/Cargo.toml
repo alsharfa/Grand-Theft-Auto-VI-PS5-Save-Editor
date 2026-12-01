@@ -1,0 +1,36 @@
+[package]
+name = "gta-bank"
+version = "0.16.0"
+edition = "2021"
+description = "An offline story save editor for GTA VI PS5 decrypted saves"
+default-run = "gta-vi-bank-editor"
+
+[lib]
+name = "gta_bank"
+
+[[bin]]
+name = "gta-bank-cli"
+path = "src/main.rs"
+
+[[bin]]
+name = "gta-vi-bank-editor"
+path = "src/bin/desktop.rs"
+required-features = ["desktop"]
+
+[features]
+default = []
+desktop = ["dep:tauri", "dep:rfd", "dep:tauri-build", "tauri/custom-protocol"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.10"
+zip = { version = "=4.6.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+tempfile = "3.27"
+
+[target.'cfg(windows)'.dependencies]
+tauri = { version = "=2.12.7", features = [], optional = true }
+rfd = { version = "=0.17.2", default-features = false, optional = true }
+
+[build-dependencies]
+tauri-build = { version = "=2.7.6", optional = true }

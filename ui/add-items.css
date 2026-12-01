@@ -1,0 +1,110 @@
+#add-items{width:min(780px,95vw);max-width:95vw;max-height:90vh;background:#1d202b;color:#eff1f6}
+#add-items[open]{display:flex;flex-direction:column}
+.add-head,.add-summary,.add-overview,.add-paging{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.add-head,.add-filters,.add-overview,.add-summary,.add-paging{padding:10px 18px}
+.add-head{border-bottom:1px solid var(--border)}
+.add-head h2{margin:0;font-size:21px}.add-head p,.add-overview,.add-summary span,.add-paging span{color:var(--muted);font-size:12px}
+.add-filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px}
+.add-filters label,.add-controls label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.add-filters select,.add-filters input,.add-controls input,.add-controls select{min-width:0;width:100%;background:#191c27;padding:6px 9px}
+.add-search{grid-column:1/-1}
+.add-overview{border-block:1px solid var(--border);padding-block:6px}
+#add-list{min-height:100px;overflow:auto;overscroll-behavior:contain}
+.add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:9px 18px;align-items:center;border-bottom:1px solid var(--border)}
+.add-row strong,.add-row small{display:block;overflow-wrap:anywhere}
+.add-row small{font-size:12px;color:var(--muted);margin-top:2px}
+.add-controls{display:flex;align-items:center;justify-content:end;gap:6px}
+.add-controls input{width:66px}.add-controls button{min-width:67px}
+.add-controls select{max-width:170px}.add-controls input,.add-controls select,.add-controls button,.add-summary button,.add-paging button{font-size:12px}
+.add-empty{padding:14px 18px;color:var(--muted);font-size:13px}
+.add-paging{justify-content:center}.add-summary{border-top:1px solid var(--border);background:#252935}
+#add-status.error{color:var(--error)}#add-items-open{margin-left:auto}#catalog-open{margin-left:0}
+.remove-draft{font-size:11px;padding:3px 6px;margin-left:8px}
+@media(max-width:590px){.add-row{grid-template-columns:1fr}.add-controls{justify-content:start}.add-filters{grid-template-columns:1fr 1fr}.add-filters label:nth-child(3){grid-column:1/-1}.filebar{flex-wrap:wrap}}
+
+#add-lookup{align-self:start;margin:0 18px 10px;font-size:12px;color:var(--accent)}
+.add-row .add-evidence{color:#dfbf97}
+.add-overview{flex-wrap:wrap;justify-content:flex-start}
+.add-overview>span{margin-right:auto}
+.add-overview label{display:flex;gap:5px;align-items:center}
+.add-overview select{padding:3px 5px;font-size:12px}
+@media(max-width:590px){
+  .add-head,.add-filters,.add-overview,.add-summary,.add-paging,.add-row{padding-inline:12px}
+  .add-head>div,.add-summary>span{min-width:0;overflow-wrap:anywhere}
+  .add-controls select{max-width:100%;min-width:0}
+}
+@media(max-height:680px) and (max-width:590px){
+  #add-items{max-height:96vh}
+  .add-head,.add-filters,.add-summary,.add-paging{padding-block:5px}
+  .add-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .add-filters label:nth-child(3){grid-column:auto}
+  .add-head p{margin:2px 0}
+}
+
+.add-vehicle-tools{display:flex;flex-wrap:wrap;gap:6px 12px;padding:6px 18px;border-bottom:1px solid var(--border)}
+.add-vehicle-tools label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);min-width:0}
+.add-vehicle-tools select{min-width:0;max-width:100%;font-size:12px;padding:4px 7px}
+.add-vehicle-tools p{width:100%;margin:0;font-size:12px;color:var(--muted)}
+.add-filters:has(label[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.add-filters:has(label[hidden]) label:nth-child(3){grid-column:auto}
+@media(max-width:590px){.add-vehicle-tools{padding-inline:12px}}
+
+.add-row .vehicle-reason{color:inherit;font-size:13px;margin-block:4px}
+.add-reference button{font-size:12px;justify-self:start}
+
+.change-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#saved-changes{width:min(580px,94vw);max-width:94vw}
+#saved-filter-wrap{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+#saved-rows{list-style:none;padding:0;margin:0;max-height:48vh;overflow:auto;scrollbar-gutter:stable}
+#saved-rows li{display:grid;gap:2px;padding:7px 2px;border-top:1px solid var(--border);overflow-wrap:anywhere;font-size:13px}
+#saved-rows small{color:var(--muted)}
+#saved-empty,#saved-file{margin:0}
+#saved-changes .dialog-buttons{justify-content:flex-end}
+
+#bulk-items{width:min(550px,95vw);max-width:95vw;max-height:92dvh;padding:0;overflow:auto;background:#1d202b;color:#eff1f6}
+#bulk-items .add-head{padding:12px 16px}
+#bulk-items .add-head p{margin:4px 0 0}
+.bulk-body{display:grid;gap:12px;padding:14px 16px}
+.bulk-body p{margin:0;line-height:1.4}
+.bulk-table{width:100%;border-collapse:collapse;font-size:13px}
+.bulk-table th,.bulk-table td{padding:6px 5px;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.bulk-table th:first-child,.bulk-table td:first-child{text-align:left}
+.bulk-table label,#bulk-inferred-wrap,#bulk-vehicles-wrap{display:flex;align-items:center;gap:7px}
+.bulk-body input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+#bulk-inferred-wrap,#bulk-vehicles-wrap,.bulk-actions span{font-size:12px}
+.bulk-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding:10px 16px}
+.bulk-actions span{flex:1 0 145px;color:var(--muted)}
+#add-items .add-summary{flex-wrap:wrap;justify-content:flex-end}
+#add-items .add-summary #add-status{flex:1 1 120px}
+
+#garage-setup{width:min(510px,94vw)}
+#garage-setup label{display:grid;gap:5px;margin:12px 0;color:var(--muted)}
+#garage-setup .dialog-buttons{flex-wrap:wrap}
+#garage-download{align-self:center;color:var(--accent)}
+#garage-status{min-height:1.5em}
+#add-vehicle-tools input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+#add-vehicle-tools button,#vehicle-picker{font-size:12px;padding:5px 9px}
+
+#workout-dialog { width: min(570px, 94vw); max-width: 94vw; }
+#workout-dialog .dialog-body { gap: 12px; }
+#workout-open { justify-self: start; }
+#workout-dialog .recovery-table th:first-child { width: 42%; }
+
+#stored-vehicles {margin:.4rem 0;min-width:0}
+#stored-vehicles summary {cursor:pointer;color:var(--text);width:fit-content}
+#stored-vehicle-list {display:grid;gap:.7rem;padding:.5rem 0}
+#stored-vehicle-list section {display:grid;gap:.25rem}
+#stored-vehicle-list section>strong,#stored-vehicle-list span {font-size:.8rem;color:var(--muted)}
+#stored-vehicle-list section>div {display:flex;align-items:center;gap:.25rem .65rem;flex-wrap:wrap}
+#stored-vehicle-list button {padding:.2rem .5rem;font-size:.8rem}
+#garage-find {display:flex;align-items:flex-end;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+#garage-find label {flex:1 1 14rem;margin:0;min-width:0}
+#garage-find input {width:100%}
+#garage-count {margin:.3rem 0}
+#garage-count:empty {display:none}
+#garage-find[hidden],#stored-vehicle-list [hidden] {display:none}
+
+#add-items.choose-item-slot[open] {height:auto;max-width:480px}
+#add-items.choose-item-slot > :not(.add-head):not(.add-filters),
+#add-items.choose-item-slot .add-filters > :not(:first-child) {display:none}
+#add-items.choose-item-slot .add-filters {display:block;padding-block:16px}

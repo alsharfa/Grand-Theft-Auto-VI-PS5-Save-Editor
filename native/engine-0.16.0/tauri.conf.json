@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GTA VI Save Editor",
+  "version": "0.16.0",
+  "identifier": "tools.saveworkshop.gtavibank",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "label": "main", "title": "GTA VI Save Editor", "width": 830, "height": 635, "minWidth": 610, "minHeight": 595, "resizable": true, "center": true }],
+    "security": {
+      "capabilities": [{
+        "identifier": "editor-close",
+        "windows": ["main"],
+        "permissions": ["core:event:allow-listen", "core:window:allow-destroy"]
+      }],
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost" }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+}

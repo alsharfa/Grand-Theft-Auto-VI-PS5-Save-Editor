@@ -1,0 +1,16 @@
+[package]
+name = "gta6-focus-bridge"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+focus-repair = { path = "../FocusCore" }
+
+[profile.release]
+panic = "unwind"
+strip = "symbols"
+codegen-units = 1
+overflow-checks = true

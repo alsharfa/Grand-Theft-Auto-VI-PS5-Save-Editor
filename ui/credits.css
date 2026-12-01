@@ -1,0 +1,9 @@
+:root { color-scheme: dark; font: 15px/1.5 "Segoe UI", sans-serif; color: #eef0f5; background: #191c25; }
+body { margin: 0; }
+main { max-width: 72rem; padding: 0.65rem 1rem 1.4rem; }
+h1 { font-size: 1.25rem; margin: 0.2rem 0 0.7rem; }
+details { border-top: 1px solid #3b4150; }
+summary { padding: 0.55rem 0.2rem; cursor: pointer; }
+summary:focus-visible { outline: 2px solid #ffd0aa; }
+pre, p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.35rem 0 1rem; color: #d5d9e3; }
+pre { font: 0.86rem/1.48 Consolas, monospace; }

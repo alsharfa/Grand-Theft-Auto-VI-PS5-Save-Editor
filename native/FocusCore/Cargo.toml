@@ -1,0 +1,12 @@
+[package]
+name = "focus-repair"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+serde = "1"
+serde_json = { version = "1", features = ["raw_value"] }
+
+[lib]
+name = "focus_repair"
+crate-type = ["rlib", "cdylib"]

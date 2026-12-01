@@ -1,0 +1,61 @@
+GTA VI Save Editor 0.16.0 · Catalog sources
+
+The editor combines source-tagged item records with the selected story slot's compatible actions. Each catalog record has its own source list. Filenames, offsets and hashes refer to the supplied copies. Local EBOOT token matches are lexical evidence. Save compatibility is established separately by inspecting the tables, parent relationships and verified export.
+
+Game files checked for this release
+* packs.rpf, wardrobe block at 0x3C0000. All 19,828 cataloged wardrobe IDs and all 1,425 outfit IDs recur as aligned 32-bit words inside this PSIN block. The included derivation tool reads 9,557 ordered garment references across the 1,425 outfit definitions. Each outfit has a members array, including two empty lists. Expand its entry in the editor to see per-wardrobe ownership and supported additions.
+* common.rpf, CPedInventoryLoadOutManager at 0x240000, CDamageDataManager at 0x400003 and visual cheat modifiers beginning at 0x121C96F.
+* data.rpf, binary PSIN data at 0x2A40000, including drink and drug reference maps.
+* eboot(2).bin, compared independently against the catalog's internal names. 35 vehicle entries have an exact case-insensitive identifier token. The record includes its offset. CHEAT%d_%d and a trophy progress service symbol also occur in this binary. The executable was used only for inspection.
+* Supplied extracted PSIN documents from packs_concat.rpf, including the Girardi ES9 specification.
+* Story data from PPSA01547 manual and autosave, and the PPSA38500 Thrillbillies autosave.
+
+The save inventory and item identifiers use several namespaces. A garage model, compendium display-name key, wardrobe kit, and saved item instance may each have a distinct ID. The inventory editor uses verified records, compatible per-character parents and newly allocated instance IDs when adding an item.
+
+Community sources and credits
+* NotHGM GTA VI Hash Database, revision 142d9e6ea41483ddb558f89e67155f9fc57db8d3, including item names and confirmed vehicle compendium mappings.
+  https://github.com/NotHGM/gta6-hash-database/tree/142d9e6ea41483ddb558f89e67155f9fc57db8d3
+* Cheat/trophy source credits, research revision, checks and field-level coverage are in Progress-Sources.md.
+* Additional item-catalog inputs and attribution follow.
+Community data
+* NotHGM: https://github.com/NotHGM/gta6-hash-database/tree/142d9e6ea41483ddb558f89e67155f9fc57db8d3
+  PS5 inventory items, collectible tracking keys and names. The source ranks
+  names independently. Local inventory observations show the selected save.
+* SaveRift contributors and GTA.ZONE: https://github.com/SaveRift/SaveRift-Ecosystem/tree/d4193d928e50596c013cb4855e78f6d68660eb70/ecosystem/plugins/gta-vi
+  Xbox-domain references and directory labels for reported entities. Individual
+  sources appear in the records. A label obtained by cross-matching remains a
+  candidate when the independent evidence establishes only the ID.
+* Source: gtatown.com — https://gtatown.com/creators/data
+  CC BY 4.0. Selected, deduplicated name-only records from the creator kit.
+  Source labels describe collectible variants. A tracking key is a separate row
+  unless a mapping is established. Original links are present in the data.
+* DurtyFree / Pleb Masters: https://github.com/DurtyFree/gta-vi-data-dumps/tree/d8c6bc8dfaa7c1456336f5fdaf74aca85a457e13
+  Identifier and type facts from pickups.json, ammo.json, weapons.json and
+  vehicles.json for build 1.0.2.1.
+* ahmed605: https://github.com/ahmed605/GTA6-StringsDatabase
+  Archive-entry names used for cross-referencing. Source notices are in notices/.
+
+Catalog format
+
+items.json is UTF-8, a JSON array of records. The main fields are section,
+domain, name, sources, and, where available, id, idType, internal, aliases and
+detail. A numeric id is an eight-digit hexadecimal string, with leading zeros
+preserved. Records with a directory label only can omit id. A false/omitted
+inventory property means that the record has no lookup in the two character
+inventory item-ID columns. The editor exposes an action only when the chosen
+save reports support for the corresponding field. Static data alone never
+authorizes writing a record.
+
+In-game cheat session behavior
+* PC Gamer, "All GTA 6 cheats and how to unlock them" (November 23, 2026). The authors tested availability on an earlier save and report that activating a cheat disables saving and achievements until reload.
+  https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/
+
+Additions in 0.9.0
+* The built-in catalog's 26,320 public-facing records remain the starting index. Downloadable source includes the generated item tables used by the item picker. Controls are generated separately for each character and story slot.
+* Garment variants are derived from the supplied packs.rpf, independently matching a native template's body, category, style family, wearable states and destination. Each variant also requires a target-specific wear state. The generator and the 179 variant rows are in source/tools/catalog/derive_garment_variants.py and source/src/weapons/garment_variants.rs.
+* Weapon attachment controls compare a stored weapon, kit and socket against a supported PS5 option set, or a matching donor where available. Component labels identified by candidate hashing show that provenance in the editor. Source and generator are in source/src/weapons/loadout.rs, loadout_data.json and source/tools/catalog/derive_loadouts.py.
+* Supply evidence is recorded per definition and shown in the Supplies entry details. Names or storage families should not be read as gameplay validation. The editor marks storage locations inferred from an item's family on the Add items screen.
+
+Item pictures are attributed per entry in Picture_Credits.json. The game shop entries are available under Hats · shop photos. Model previews identify a matched game model with representative materials. User pictures are kept locally by the editor.
+
+Trophy tracker sources and the limits of the mission mappings are documented in Trophy-Sources.md and Progress-Sources.md.

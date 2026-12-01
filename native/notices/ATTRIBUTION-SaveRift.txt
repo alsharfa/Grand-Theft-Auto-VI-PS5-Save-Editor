@@ -1,0 +1,17 @@
+Factual Xbox Series reference index
+Derived from SaveRift GTA VI catalog version 0.2.0, commit d4193d928e50596c013cb4855e78f6d68660eb70.
+Copyright 2026 SaveRift contributors. The GTA VI connector/catalog scaffold is offered under Apache License 2.0. See NOTICE-SaveRift.txt and LICENSE-SaveRift.txt.
+
+This editor's independently formatted index uses only item labels, identifiers, identifier types and factual source relationships. Names and identifier claims labeled as directory references were published by GTA.ZONE (Negentropy Studio) for Xbox Series build 1.0.2.1 and recorded in the reviewed SaveRift catalog. No separate open data license was identified for GTA.ZONE's own database. No website descriptions, artwork, game assets or payloads are reproduced. Native ID observations and candidate website labels have separate evidence. Native archive build was unspecified. Presets and recipes are listed as separate reference types. Source links may change.
+
+Pinned source records and source-specific permitted use:
+https://github.com/SaveRift/SaveRift-Ecosystem/blob/d4193d928e50596c013cb4855e78f6d68660eb70/ecosystem/plugins/gta-vi/data/sources.json
+Pinned coverage and method:
+https://github.com/SaveRift/SaveRift-Ecosystem/blob/d4193d928e50596c013cb4855e78f6d68660eb70/ecosystem/plugins/gta-vi/docs/EDITOR_CROSSWALK.md
+Pinned original NOTICE:
+https://github.com/SaveRift/SaveRift-Ecosystem/blob/d4193d928e50596c013cb4855e78f6d68660eb70/ecosystem/plugins/gta-vi/NOTICE
+
+SaveRift category file SHA-256 digests
+items.json     b4661df81f383b35673a3ae38b277ff1eaba13429de59d6c68715e3301e780b5
+weapons.json   9ddd17af92b928e6edf2d3af15c903ec7c1e0f4e8276a5eefabac802442496bb
+vehicles.json  832bff0eb48f49e040defc0cbcb7c2f63b4ca0949ebf3cf24a98fe09a157735b

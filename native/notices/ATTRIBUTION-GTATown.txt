@@ -1,0 +1,10 @@
+Source: gtatown.com
+GTA Town, GTA 6 collectibles and pickups, creator data updated 2026-11-26.
+https://gtatown.com/creators/data
+https://gtatown.com/creators/data/collectibles.json
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Changes by the editor: selected explicitly named collectible cards, books, magazines and watches; normalized labels, grouped duplicate map rows, omitted coordinates, and generated local display keys for searching. These keys are not game identifiers. Version and platform are not specified in the source feed.
+
+The source attributes its map coordinates partly to GTA VI Landmarks Data by gtadb.org (https://map.gtadb.org, CC BY 4.0). Coordinates are not included in this adaptation. Individual GTA Town source-page URLs are recorded per row.

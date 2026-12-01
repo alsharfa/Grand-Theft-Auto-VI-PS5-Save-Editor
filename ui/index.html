@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTA VI Save Editor</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer="" src="picture-data.js"></script>
+  <script defer="" src="item-photo-store.js"></script>
+  <script defer="" src="item-pictures.js"></script>
+  <script defer="" src="inventories.js"></script>
+  <script defer="" src="close-guard.js"></script>
+  <script defer="" src="app.js"></script>
+  <script defer="" src="saved-changes.js"></script>
+  <script defer="" src="item-data.js"></script>
+  <script defer="" src="progress-catalog.js"></script>
+  <script defer="" src="outfit-catalog.js"></script>
+  <script defer="" src="catalog.js"></script>
+  <script defer="" src="add-search.js"></script>
+  <script defer="" src="add-items.js"></script>
+  <script defer="" src="story-blocks.js"></script>
+  <script defer="" src="vehicle-removal.js"></script>
+  <script defer="" src="vehicle-files.js"></script>
+  <script defer="" src="vehicle-flow.js"></script>
+  <script defer="" src="criminal-profile-data.js"></script>
+  <script defer="" src="criminal-profiles.js"></script>
+  <script defer="" src="recovery-supplies.js"></script>
+  <link rel="stylesheet" href="recovery-supplies.css">
+  <script defer="" src="trophies.js"></script>
+  <link rel="stylesheet" href="catalog.css">
+  <link rel="stylesheet" href="add-items.css">
+  <link rel="stylesheet" href="item-pictures.css">
+  <link rel="stylesheet" href="trophies.css">
+</head>
+<body>
+<dialog id="criminal-profiles-dialog" aria-labelledby="criminal-profiles-title">
+  <div class="dialog-body">
+    <h2 id="criminal-profiles-title">Criminal profiles</h2>
+    <p id="cp-source" class="detail"></p>
+    <div class="cp-source-row">
+      <label for="cp-slot">Save slot<select id="cp-slot"></select></label>
+      <button type="button" id="cp-choose">Choose original file…</button>
+      <input type="file" id="cp-file" hidden aria-label="Choose original story file or ZIP">
+    </div>
+    <p id="cp-hint">Choose the same decoded story file or ZIP that you opened in the editor.</p>
+    <fieldset id="cp-values" hidden>
+      <legend>Temperament score</legend>
+      <div class="cp-fields">
+        <label for="cp-jason">Jason <small id="cp-jason-current"></small><input id="cp-jason" type="number" step="any" inputmode="decimal"></label>
+        <label for="cp-lucia">Lucia <small id="cp-lucia-current"></small><input id="cp-lucia" type="number" step="any" inputmode="decimal"></label>
+      </div>
+      <div class="cp-preset">
+        <label for="cp-target">Apply preset to<select id="cp-target"><option>Jason</option><option>Lucia</option><option value="both">Both characters</option></select></label>
+        <button type="button" id="cp-professional">Set to Professional</button>
+      </div>
+      <small id="cp-range"></small>
+    </fieldset>
+    <details id="cp-guide"><summary>Five in-game profiles</summary>
+      <p>Professional → Hardened → Violent → Psycho → Irredeemable</p>
+      <p>The game code maps score 0 to Professional. Professional means completing jobs with minimal violence. Wanted stars track an active police chase.</p>
+      <p>Other tier cutoffs and an editor reset for Irredeemable are unverified.</p>
+    </details>
+    <p id="cp-review" hidden></p>
+    <p id="cp-status" role="status" aria-live="polite"></p>
+    <div class="dialog-buttons">
+      <button type="button" id="cp-close">Cancel</button>
+      <button type="button" id="cp-prepare" class="primary" disabled>Review changes</button>
+      <button type="button" id="cp-save" class="primary" hidden>Save edited copy…</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="close-guard" aria-labelledby="close-guard-heading" aria-describedby="close-guard-text"><div class="dialog-body">
+  <h2 id="close-guard-heading">Close the editor?</h2>
+  <p id="close-guard-text"></p>
+  <div class="dialog-buttons"><button id="close-guard-discard" type="button">Discard and close</button><button id="close-guard-keep" class="primary" type="button">Keep editing</button></div>
+</div></dialog>
+<template id="picture-panel-template">
+  <button type="button" class="picture-media" aria-label="Enlarge item picture" hidden=""><img alt="" hidden=""></button>
+  <div class="picture-caption"><strong>Item picture</strong><small class="picture-match" hidden="">Hat model · colour may differ</small><p></p></div>
+  <div class="picture-actions"><button type="button" class="picture-choose" hidden="">Add picture…</button><button type="button" class="picture-browse" hidden="">Browse hat photos</button><button type="button" class="picture-remove" hidden="">Remove picture</button></div>
+</template>
+<main>
+  <header>
+    <div class="title">
+      <img class="mark" src="art/gta-vi-logo.png" alt="" width="698" height="540">
+      <div><h1>GTA VI Save Editor</h1><div class="platform">PlayStation 5 <span>·</span> <span id="platform-title">Story saves</span> <span>·</span> v0.18.8</div></div>
+    </div>
+    <details class="file-menu" id="open-actions" hidden>
+      <summary>File</summary>
+      <div class="file-menu-actions">
+        <button type="button" id="open" aria-keyshortcuts="Control+O Meta+O">Open saves… <kbd>Ctrl+O</kbd></button>
+        <button type="button" id="open-folder">Open folder…</button>
+        <button type="button" id="show-profiles" aria-controls="profile-dialog" aria-haspopup="dialog" hidden>Profile files…</button>
+        <button type="button" id="slot-zip" aria-controls="slot-review" disabled>Export files…</button>
+        <button type="button" id="workspace-home" title="Return to the start screen and keep this workspace">Home</button>
+      </div>
+    </details>
+  </header>
+
+  <section id="welcome" class="welcome" aria-label="Open a save">
+    <div class="welcome-hero">
+      <div class="welcome-copy">
+        <h2 id="welcome-heading">Open your<br>story save.</h2>
+        <p id="welcome-source">Open a decoded save ZIP, story file, or folder.</p>
+        <div class="open-actions">
+          <button type="button" id="resume-workspace" class="primary" hidden="">Resume editing</button>
+          <button type="button" id="start" class="primary" autofocus="" aria-keyshortcuts="Control+O Meta+O" title="Open save files (Ctrl+O)">Open saves…</button>
+          <button type="button" id="start-folder">Open folder…</button>
+        </div>
+      </div>
+    </div>
+    <div class="welcome-tools">
+      <button type="button" id="catalog-start" class="welcome-tool" aria-haspopup="dialog">
+        <span class="tool-icon tool-items" aria-hidden="true"></span>
+        <span><strong>Item database</strong><small>Browse items and pictures</small></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" id="trophies-start" class="welcome-tool" aria-haspopup="dialog">
+        <span class="tool-icon tool-cup" aria-hidden="true"></span>
+        <span><strong>Trophy tracker</strong><small>View and edit trophy progress</small></span>
+        <span class="tool-arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <details class="open-help"><summary>Which file should I open?</summary>
+      <p>Open your save manager’s decoded ZIP, or select the decoded story file inside it. A manual slot uses <b>SARC0000</b> and an autosave uses <b>memory.dat</b>. A packed copy can have the same filename. If you have only the packed file, create a decoded export of that save with your save manager first.</p>
+      <p>For profile settings, open <b>Player</b> or <b>SettingsProfileSettings</b>. Hold Ctrl to select several files together.</p>
+      <button id="credits-open" type="button" aria-haspopup="dialog">Credits and licenses</button>
+    </details>
+  </section>
+
+  <div id="workspace" hidden="">
+    <div class="filebar">
+      <div class="file-identity">
+        <div class="file-source"><span class="filelabel">Editing</span><strong id="source-name"></strong></div>
+        <details id="source-format" class="source-details" hidden>
+          <summary>Source details</summary>
+          <div class="source-lines"><span id="selected-files"></span><span id="matched-reference"></span></div>
+        </details>
+      </div>
+      <div class="file-tools">
+      <button type="button" class="primary" id="add-items-open" aria-haspopup="dialog">Add items…</button>
+      <button type="button" id="criminal-profiles-open" aria-haspopup="dialog">Criminal profiles…</button>
+      <details class="file-menu" id="reference-menu">
+        <summary>Reference</summary>
+        <div class="file-menu-actions">
+          <button type="button" id="catalog-open" aria-controls="catalog-dialog" aria-haspopup="dialog">Item database</button>
+          <button type="button" id="trophies-open" aria-controls="trophy-dialog" aria-haspopup="dialog">Trophy tracker</button>
+        </div>
+      </details>
+      </div>
+    </div>
+    <aside class="section-rail" aria-label="Editing controls">
+      <label class="rail-field">Save slot<select id="scope" disabled=""><option>Open a save first</option></select></label>
+      <label class="rail-field compact-sections">Section<select id="section-switch" disabled=""></select></label>
+      <nav aria-label="Editor sections" id="tabs">
+      <button data-page="bank" aria-pressed="true">Bank</button>
+      <button data-page="skills" aria-pressed="false">Skills</button>
+      <button data-page="cars" aria-pressed="false">Vehicles</button>
+      <button data-page="weapons" aria-pressed="false">Weapons</button>
+      <button data-page="loadout" aria-pressed="false">Loadout</button>
+      <button data-page="wardrobe" aria-pressed="false">Wardrobe</button>
+      <button data-page="supplies" aria-pressed="false">Supplies</button>
+      <button data-page="inventories" aria-pressed="false">Inventories</button>
+      <button data-page="secrets" aria-pressed="false">Collectibles &amp; cheats</button>
+      <button data-page="progress" aria-pressed="false">Progress</button>
+    </nav>
+    </aside>
+    <section class="panel" aria-labelledby="field-section-name">
+      <h2 id="field-section-name">Bank</h2>
+      <details id="stored-vehicles" open hidden><summary>Saved vehicles</summary><p id="stored-vehicle-queue" class="detail" hidden></p><p id="vehicle-removal-pending" class="detail" hidden>Finish the current operation and save or discard pending edits before removing a vehicle.</p><div id="vehicle-check-controls" hidden>
+        <button id="vehicle-check" type="button">Check original file…</button>
+        <input id="vehicle-check-file" type="file" hidden aria-label="Choose original file to check garage registrations">
+        <p id="vehicle-check-status" class="detail" role="status" aria-live="polite"></p>
+      </div>
+      <div id="garage-find" hidden>
+        <label for="garage-query">Find a saved vehicle<input type="search" id="garage-query" placeholder="Name or registration ID" autocomplete="off" aria-controls="stored-vehicle-list"></label>
+        <button type="button" id="garage-clear" hidden>Clear search</button>
+      </div>
+      <p id="garage-count" class="detail" role="status"></p>
+      <div id="stored-vehicle-list"></div></details>
+      <div class="pickers">
+        <label id="filter-wrap" hidden="">Filter<input type="search" id="filter" aria-keyshortcuts="Control+F Meta+F" title="Find in this view (Ctrl+F)" placeholder="Search entries" autocomplete="off"></label>
+        <label id="entry-wrap"><span id="entry-title">Entry</span><select id="entry" disabled=""><option>Open a save first</option></select></label>
+      </div>
+      <div id="section-tools" hidden>
+        <button type="button" id="inspect-cargo" aria-haspopup="dialog" hidden>Inspect vehicle storage…</button>
+        <button type="button" id="vehicle-picker" hidden="">Add or replace a vehicle…</button>
+        <button type="button" id="recovery-open" aria-haspopup="dialog" hidden="">Recovery supplies…</button>
+        <button id="workout-open" type="button" aria-haspopup="dialog" hidden>Set workout levels…</button>
+        <button id="wardrobe-open" type="button" aria-haspopup="dialog" hidden>Unequip clothes…</button>
+      </div>
+      <div id="editor-fields">
+        <div class="readings">
+          <div class="reading highlight">
+            <div class="saved-caption"><span>Saved value</span><span class="caption" id="current-label">BuckMe checking</span></div>
+            <strong id="current">—</strong>
+          </div>
+          <dl class="reading" id="bank-balances" aria-label="Other saved balances" hidden=""></dl>
+        </div>
+        <div id="edit-area">
+          <div class="edit-heading"><label for="amount" id="edit-label">New checking balance</label><span id="field-state" hidden=""></span></div>
+          <div class="editline"><div id="control"><input id="amount" inputmode="numeric" autocomplete="off" disabled=""></div><button id="revert" disabled="">Revert field</button></div>
+          <p class="error" id="field-validation" hidden=""></p>
+          <div id="capacity-options" hidden="">
+            <label><input type="checkbox" id="capacity-experimental" aria-describedby="capacity-help"> Allow experimental values (101–999)</label>
+            <p class="detail" id="capacity-help">The editor can write and reread these capacities. Their effect and persistence on PS5 are unverified.</p>
+          </div>
+        </div>
+        <p class="detail" id="detail"></p>
+        <button id="focus-reapply" type="button" hidden>Reapply selected Focus level</button>
+      </div>
+      <section class="item-picture" id="workspace-picture" aria-label="Item picture" hidden=""></section>
+      <div id="inventory-view" hidden="">
+        <div class="inventory-toolbar">
+          <div id="inventory-modes" role="group" aria-label="Inventory view">
+            <button type="button" data-mode="gear" aria-pressed="true">Equipment</button>
+            <button type="button" data-mode="ammo" aria-pressed="false">Ammunition</button>
+            <button type="button" data-mode="parts" aria-pressed="false">Components</button>
+          </div>
+          <label class="differences"><input id="inventory-diff" type="checkbox"> Differences only</label>
+        </div>
+        <label id="part-picker" hidden="">Weapon or tool<select id="part-weapon"></select></label>
+        <p id="inventory-pending" class="detail" hidden="">These are saved values. Save your pending edits to see them here.</p>
+        <div id="inventory-tables"></div>
+      </div>
+      <div id="progress-view" hidden="">
+        <table class="progress-table"><thead id="progress-head"></thead><tbody id="progress-body"></tbody></table>
+        <p class="detail" id="progress-note"></p>
+      </div>
+    </section>
+    <footer>
+      <div class="change-actions"><button id="pending" disabled="">No pending edits</button><button id="bulk-follow" type="button" hidden="">Review newly available items…</button><button id="saved-open" type="button" aria-haspopup="dialog" hidden="">Saved changes</button></div>
+      <div class="export-actions"><button id="export" class="primary" aria-keyshortcuts="Control+S Meta+S" disabled="">Save edited copy…</button></div>
+    </footer>
+  </div>
+  <p id="message" role="status" aria-live="polite"></p>
+</main>
+
+<dialog id="trophy-dialog" aria-labelledby="trophy-heading">
+  <div class="trophy-head">
+    <div><h2 id="trophy-heading">Trophy tracker</h2><p id="trophy-summary"></p></div>
+    <div class="trophy-head-actions"><label id="trophy-slot-wrap">Story slot <select id="trophy-slot"></select></label><button type="button" id="trophy-done">Done</button></div>
+  </div>
+  <div class="trophy-filters">
+    <label>Find a trophy<input id="trophy-search" aria-keyshortcuts="Control+F Meta+F" title="Find in this view (Ctrl+F)" type="search" placeholder="Name or objective" autocomplete="off"></label>
+    <label>Grade<select id="trophy-grade"><option value="">All grades</option><option>Platinum</option><option>Gold</option><option>Silver</option><option>Bronze</option></select></label>
+    <label>Show<select id="trophy-filter"><option value="">All trophies</option><option value="unchecked">Unchecked</option><option value="checked">Checked</option><option value="editable">Editable in slot</option><option value="tracked">With save data</option><option value="queued">Queued edits</option></select></label>
+  </div>
+  <div class="trophy-layout">
+    <div class="trophy-list-pane"><p id="trophy-count"></p><div id="trophy-list" role="listbox" aria-label="Trophies" tabindex="0"></div></div>
+    <section class="trophy-detail" aria-label="Selected trophy">
+      <div id="trophy-empty" hidden=""><p>No trophies match these filters.</p><button type="button" id="trophy-reset">Clear filters</button></div>
+      <div id="trophy-content">
+        <p id="trophy-meta"></p><h3 id="trophy-name"></h3><p id="trophy-objective"></p>
+        <label class="trophy-check"><input type="checkbox" id="trophy-check">Checked on my personal list</label>
+        <p class="trophy-note">Saved on this PC across story slots. PlayStation trophy status is unavailable.</p>
+        <div class="trophy-section-head"><h4>Save progress</h4></div>
+        <div id="trophy-fields"></div>
+        <button type="button" id="trophy-opensave">Open saves…</button>
+      </div>
+    </section>
+  </div>
+  <div class="trophy-footer"><span id="trophy-status" role="status" aria-live="polite"></span><div>
+    <button type="button" id="trophy-review">Review changes</button><button type="button" id="trophy-export" class="primary">Save edited copy…</button>
+  </div></div>
+</dialog>
+
+<dialog id="wardrobe-dialog" aria-labelledby="wardrobe-title"><div class="dialog-body">
+  <h2 id="wardrobe-title">Unequip clothes</h2>
+  <label>Save slot and character<select id="wardrobe-target"></select></label>
+  <p class="detail">Select the clothing layers to take off. Jewelry, eyewear, saved outfits and garment ownership are kept.</p>
+  <table class="recovery-table" id="wardrobe-table" aria-label="Clothing layers">
+    <thead><tr><th scope="col">Clothing layer</th><th scope="col">Garment</th></tr></thead>
+    <tbody id="wardrobe-rows"></tbody>
+  </table>
+  <p class="detail" role="status" id="wardrobe-status"></p>
+  <div class="dialog-buttons"><button type="button" id="wardrobe-cancel">Cancel</button><button type="button" id="wardrobe-queue" class="primary" disabled>Queue unequip</button></div>
+</div></dialog>
+<dialog id="workout-dialog" aria-labelledby="workout-title"><div class="dialog-body">
+  <h2 id="workout-title">Set workout levels</h2>
+  <div class="recovery-controls">
+    <label>Character<select id="workout-owner"><option value="jason">Jason</option><option value="lucia">Lucia</option></select></label>
+    <label>Target level<select id="workout-level"><option value="1">1/4</option><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option></select></label>
+  </div>
+  <table class="recovery-table" aria-label="Proposed workout levels"><thead id="workout-head"></thead><tbody id="workout-rows"></tbody></table>
+  <p class="detail">Changing a Cardio or Focus level resets that workout’s progress points to zero. Reapplying the same level also resets its points if the level-up counter needs repair.</p>
+  <p class="detail" id="workout-status" role="status"></p>
+  <div class="dialog-buttons"><button type="button" id="workout-cancel">Cancel</button><button type="button" id="workout-queue" class="primary">Queue levels</button></div>
+</div></dialog>
+<dialog id="garage-setup" aria-labelledby="garage-heading"><div class="dialog-body">
+    <h2 id="garage-heading">Prepare a garage copy</h2>
+    <p>Choose your decoded save ZIP or story file. This checks whether the selected slot owns a compatible garage with an unused purchase record.</p>
+    <p class="detail" id="garage-context"></p>
+    <p id="garage-pending" hidden></p>
+    <label>Decoded save <input type="file" id="garage-file"></label>
+    <label id="garage-slot-label" hidden>Story slot <select id="garage-slot"></select></label>
+    <p id="garage-status" role="status"></p>
+    <div class="dialog-buttons"><button id="garage-close" type="button">Close</button><button type="button" class="primary" id="garage-build" disabled>Prepare copy</button><a id="garage-download" hidden download>Download prepared copy</a></div>
+  </div></dialog>
+  <dialog id="recovery-dialog" aria-labelledby="recovery-title" aria-describedby="recovery-description"><div class="dialog-body">
+  <h2 id="recovery-title">Recovery supplies</h2>
+  <p id="recovery-description" class="detail">Stock consumables for use in game. This changes how many you own. The game controls recovery speed.</p>
+  <div class="recovery-controls">
+    <label>Save slot and inventory<select id="recovery-target"></select></label>
+    <label>Minimum stock<input id="recovery-min" type="number" min="1" max="99" step="1" value="5" inputmode="numeric" aria-describedby="recovery-status"></label>
+  </div>
+  <table class="recovery-table">
+    <thead><tr><th scope="col">Item</th><th scope="col">Saved</th><th scope="col">Queued</th><th scope="col">Proposed</th></tr></thead>
+    <tbody id="recovery-rows"></tbody>
+  </table>
+  <p id="recovery-status" class="detail" role="status" aria-live="polite"></p>
+  <div class="dialog-buttons"><button type="button" id="recovery-cancel">Cancel</button><button type="button" id="recovery-queue" class="primary" disabled="">Queue changes</button></div>
+</div></dialog>
+<dialog id="profile-dialog" aria-labelledby="profile-heading">
+  <div class="profile-heading"><div><h2 id="profile-heading">Profile files</h2><p class="detail">To edit story progress and inventory, open memory.dat or a story save ZIP.</p></div><button id="profile-close">Close</button></div>
+  <div id="profile-reports"></div>
+</dialog>
+<dialog id="add-items" aria-labelledby="add-title">
+  <header class="add-head"><div><h2 id="add-title">Add items to save</h2><p id="add-source"></p></div><button id="add-done">Done</button></header>
+  <div class="add-filters">
+    <label>Story slot<select id="add-slot"></select></label>
+    <label>Destination<select id="add-owner"><option value="all">All destinations</option><option value="0">Inventory 1</option><option value="1">Inventory 2</option><option value="shared">Shared / vehicles</option></select></label>
+    <label>Category<select id="add-category"></select></label>
+    <label class="add-search">Find an item<input id="add-search" aria-keyshortcuts="Control+F Meta+F" title="Find in this view (Ctrl+F)" type="search" placeholder="Item name, internal name or hex ID" autocomplete="off"></label>
+  </div>
+  <div class="add-overview">
+    <span id="add-count" role="status"></span>
+    <label id="add-missing-wrap"><input id="add-missing" type="checkbox"> Missing in save</label>
+    <label id="add-quantities">Quantities <select id="add-operation"><option value="add">Add to stack</option><option value="set">Set exact total</option></select></label>
+  </div>
+  <div id="add-vehicle-tools" class="add-vehicle-tools" hidden="">
+    <label>Vehicle action <select id="add-vehicle-action"><option value="add">Add vehicle</option><option value="replace">Replace vehicle</option></select></label>
+    <label id="add-vehicle-old-wrap" hidden="">Owned vehicle to replace <select id="add-vehicle-old"></select></label>
+    <label><input type="checkbox" id="vehicle-compatible" checked> Compatible models only</label>
+    <button type="button" id="garage-open">Prepare garage copy…</button>
+    <p id="add-vehicle-detail" hidden=""></p>
+  </div>
+  <div id="add-list" aria-label="Item search results"></div>
+  <button id="add-lookup" type="button" hidden="">Search in item database</button>
+  <section class="item-picture" id="add-picture" aria-label="Item picture"></section>
+  <div class="add-paging" id="add-paging"><button id="add-prev">Previous</button><span id="add-page"></span><button id="add-next">Next</button></div>
+  <div class="add-summary"><span id="add-status" role="status" aria-live="polite"></span><button id="bulk-undo" hidden="">Undo batch</button><button id="bulk-open">Add all supported items…</button><button id="add-review">Review changes</button></div>
+</dialog>
+<dialog id="bulk-items" aria-labelledby="bulk-title">
+  <header class="add-head"><div><h2 id="bulk-title">Add all supported items</h2><p id="bulk-target"></p></div></header>
+  <div class="bulk-body">
+    <p>Choose the categories to queue for this slot. Missing stacks start at one. Owned items and existing pending changes are kept.</p>
+    <table class="bulk-table">
+      <thead><tr><th scope="col">Category</th><th scope="col">Missing</th><th scope="col">Owned</th><th scope="col">Pending</th></tr></thead>
+      <tbody id="bulk-categories"></tbody>
+    </table>
+    <label id="bulk-inferred-wrap"><input type="checkbox" id="bulk-inferred"> <span id="bulk-inferred-label"></span></label>
+    <label id="bulk-vehicles-wrap"><input type="checkbox" id="bulk-vehicles"> <span id="bulk-vehicles-label"></span></label>
+    <p class="detail" id="bulk-vehicles-list" hidden=""></p>
+    <p id="bulk-individual" class="detail"></p>
+    <p class="detail">Vehicle replacements, equipped outfits and catalog entries without a writable destination remain available for individual inspection.</p>
+  </div>
+  <div class="bulk-actions"><span id="bulk-summary" role="status" aria-live="polite"></span><button id="bulk-cancel">Cancel</button><button class="primary" id="bulk-apply">Queue items</button></div>
+</dialog>
+<dialog id="catalog-dialog" aria-labelledby="catalog-title">
+  <div class="catalog-head">
+    <div><h2 id="catalog-title">Item database</h2><p class="detail" id="catalog-count"></p></div>
+    <button type="button" id="catalog-filters-toggle" aria-controls="catalog-filters" aria-expanded="false">Filters</button>
+    <button type="button" id="catalog-close">Close</button>
+  </div>
+  <div class="catalog-searchbar">
+    <label>Search items<input id="catalog-search" aria-keyshortcuts="Control+F Meta+F" title="Find in this view (Ctrl+F)" type="search" placeholder="Name, internal name or ID" autocomplete="off"></label>
+    <label>Category<select id="catalog-group" aria-label="Category"></select></label>
+    <label id="catalog-save-wrap" hidden="">Save slot<select id="catalog-save"></select></label>
+    <label id="catalog-mobile">Section<select id="catalog-section-picker"></select></label>
+  </div>
+  <div class="catalog-filters" id="catalog-filters">
+    <label><input type="checkbox" id="catalog-named"> Named or described entries only</label>
+    <label><input type="checkbox" id="catalog-pictures"> With pictures</label>
+    <label id="catalog-editable-wrap" hidden=""><input type="checkbox" id="catalog-editable"> Has a save edit</label>
+    <label id="catalog-outfit-complete-wrap" hidden=""><input type="checkbox" id="catalog-outfit-complete"> Can complete in one wardrobe</label>
+    <label id="catalog-owned-wrap" hidden=""><input type="checkbox" id="catalog-owned"> In selected inventories</label>
+  </div>
+  <div class="catalog-batch" id="catalog-batch" hidden="">
+    <label>Category-wide changes<select id="catalog-batch-action"></select></label>
+    <button type="button" id="catalog-queue" disabled="">Queue changes</button>
+    <span id="catalog-batch-status" role="status"></span>
+  </div>
+  <div class="catalog-grid">
+    <aside id="catalog-sections" aria-label="Item sections"></aside>
+    <section class="catalog-section" aria-labelledby="catalog-section-name">
+      <div class="catalog-meta"><h3 id="catalog-section-name">All items</h3><span id="catalog-results-count" role="status"></span></div>
+      <div id="catalog-results"></div>
+      <div id="catalog-pages" hidden=""><button type="button" id="catalog-prev">Previous</button><span id="catalog-page"></span><button type="button" id="catalog-next">Next</button></div>
+    </section>
+  </div>
+  <section class="item-picture" id="catalog-picture" aria-label="Item picture"></section>
+</dialog>
+<dialog id="picture-detail" aria-labelledby="picture-detail-name">
+  <div class="picture-detail-head"><h2 id="picture-detail-name"></h2><button type="button" id="picture-detail-close">Close</button></div>
+  <img id="picture-detail-image" alt=""><p class="detail" id="picture-detail-source"></p>
+</dialog>
+<dialog id="credits-dialog" aria-labelledby="credits-title"><div class="dialog-body">
+  <div class="credits-head"><h2 id="credits-title">Credits and licenses</h2><button id="credits-close" type="button" autofocus="">Close</button></div>
+  <iframe id="credits-frame" title="Bundled credits and license texts" sandbox="allow-same-origin"></iframe>
+</div></dialog>
+<dialog id="pair-dialog" aria-labelledby="pair-title" aria-describedby="pair-explanation"><div class="dialog-body">
+  <h2 id="pair-title">This save is packed</h2>
+  <p id="pair-explanation" class="slot-instructions"><strong id="packed-name"></strong> contains packed PS5 story data. If this is your only copy, use your save manager to make a decoded export of this save.</p>
+  <div class="pair-choice"><button id="pair-select" class="primary">Choose matching ZIP…</button><p class="detail">Use the decoded export from the same backup. The editor checks that its packed original matches your selection.</p></div>
+  <div class="pair-choice"><button id="pair-open">Open decoded save…</button><p class="detail">Open a decoded story file or ZIP directly as its own save.</p></div>
+  <p id="pair-status" class="error" role="status" aria-live="polite"></p>
+  <div class="dialog-buttons"><button id="pair-cancel">Cancel</button></div>
+</div></dialog>
+<dialog id="review" aria-labelledby="review-title"><div class="dialog-body">
+  <h2 id="review-title">Pending changes</h2><p class="detail" id="review-open-note" hidden="">Opening a different story replaces these pending changes. Inspecting profile files keeps them.</p>
+  <div class="review-tools"><strong id="review-count"></strong><label id="review-search-wrap" hidden="">Find change<input id="review-search" aria-keyshortcuts="Control+F Meta+F" title="Find in this view (Ctrl+F)" type="search" placeholder="Item, slot or value" autocomplete="off"></label></div>
+  <label id="review-invalid-wrap" hidden=""><input type="checkbox" id="review-invalid"> Show invalid changes only</label><button type="button" id="review-remove-matching" hidden="">Remove matching</button>
+  <ul id="changes-list"></ul><p class="detail" id="review-empty" hidden="">No changes match these filters.</p>
+  <p id="review-status" class="detail" role="status" aria-live="polite"></p>
+  <div class="dialog-buttons"><button id="discard">Discard changes</button><button id="close-review">Close</button><button type="button" id="review-save" class="primary">Save edited copy…</button></div>
+</div></dialog>
+<dialog id="saved-changes" aria-labelledby="saved-heading"><div class="dialog-body">
+  <h2 id="saved-heading">Saved changes</h2>
+  <p id="saved-file" class="detail"></p>
+  <label id="saved-filter-wrap" hidden="">Find a saved change<input id="saved-filter" aria-keyshortcuts="Control+F Meta+F" title="Find in this view (Ctrl+F)" type="search" placeholder="Item, slot or value"></label>
+  <ul id="saved-rows"></ul>
+  <p id="saved-empty" class="detail" hidden="">No matching saved changes.</p>
+  <div class="dialog-buttons"><button id="saved-close" type="button">Close</button></div>
+</div></dialog>
+<dialog id="slot-review" aria-labelledby="slot-title"><div class="dialog-body">
+  <h2 id="slot-title">Export saved files</h2>
+  <div class="loose-export" id="loose-export" hidden="">
+    <div><strong>Loose save files</strong><p class="slot-instructions">Create a new folder with the story files and included profiles.</p></div>
+    <button id="save-loose" class="primary">Save loose files…</button>
+  </div>
+  <p class="slot-instructions" id="slot-description">Each slot ZIP includes its save-manager companion files for repacking and import.</p>
+  <table class="slot-table" id="slot-table"><thead><tr id="slot-columns"></tr></thead><tbody id="slot-rows"></tbody></table>
+  <p role="status" aria-live="polite" id="slot-status"></p>
+  <div class="dialog-buttons"><button type="button" id="slot-bulk-follow" hidden="">Review newly available items…</button><button type="button" id="slot-saved-open" aria-haspopup="dialog" hidden="">Saved changes</button><button id="slot-close">Close</button></div>
+</div></dialog>
+
+
+</body></html>
