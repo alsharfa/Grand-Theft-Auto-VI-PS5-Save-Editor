@@ -2,11 +2,9 @@
 
 # GTA VI PS5 Save Editor v0.18.8
 
-This project builds the single-file Windows x64 editor for decoded PS5 story saves. The desktop application opens the character, wardrobe, vehicle and main save tools in the same window.
+Edit characters, outfits, and vehicles in decoded GTA VI PS5 story saves on Windows.
 
 [Download for Windows x64](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.18.8/GTA_VI_Save_Editor_v0.18.8_Windows_x64.zip) · [Release notes](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.18.8)
-
-Version 0.18.8 adds the GTA VI logo to the editor header and the Windows application icon. It includes the v0.18.7 character, criminal profile, wardrobe and saved vehicle tools.
 
 ## Using the workspace
 
