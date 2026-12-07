@@ -1,58 +1,61 @@
-# Grand Theft Auto VI PS5 Save Editor
+<p align="center">
+  <img src="docs/assets/hero.svg" alt="GTA VI PS5 Save Editor — Your story. Your save." width="100%">
+</p>
 
-Windows x64 desktop editor for decoded GTA VI PS5 story saves.
+<h1 align="center">GTA VI PS5 Save Editor</h1>
 
-## Download v0.20.19
+<p align="center">A Windows desktop editor for decoded GTA VI PS5 story saves.</p>
 
-**[Download the Windows x64 ZIP](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.19/GTA_VI_Save_Editor_v0.20.19_Windows_x64.zip)**
+<p align="center">
+  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.19/GTA_VI_Save_Editor_v0.20.19_Windows_x64.zip"><img src="docs/assets/download-windows.svg" alt="Download for Windows" height="56"></a>
+  &nbsp;
+  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.19"><img src="docs/assets/view-release.svg" alt="View release" height="56"></a>
+</p>
 
-[Release notes](docs/releases/v0.20.19.md) · [SHA-256 checksum](downloads/v0.20.19/SHA256SUMS.txt)
+<p align="center"><strong>v0.20.19</strong> &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 31.5 MB ZIP</p>
 
-The download is the supplied v0.20.19 Windows package, preserved byte for byte. Its filename has been normalized for publication.
+---
 
-## Get started
+## Ready in three steps
 
-1. Download the ZIP and extract it to a folder.
-2. Run `GTA_VI_Save_Editor.exe` on 64-bit Windows.
-3. Open your decoded story save or a complete decoded save ZIP.
-4. Make your changes, then choose **Review & save copy** to review them and save a separate copy.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Download &amp; extract</h3>
+      <p>Download the Windows ZIP and extract it to a folder.</p>
+    </td>
+    <td width="34%" valign="top">
+      <h3>Open your save</h3>
+      <p>Run <code>GTA_VI_Save_Editor.exe</code>, then open a decoded story save or complete decoded save ZIP.</p>
+    </td>
+    <td width="33%" valign="top">
+      <h3>Review &amp; save a copy</h3>
+      <p>Make your changes and choose <strong>Review &amp; save copy</strong>. Keep your original save.</p>
+    </td>
+  </tr>
+</table>
 
-Keep your original save so you can return to it if needed.
+## Downloads & links
 
-## Editing areas
+- **[Windows x64 download](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.19/GTA_VI_Save_Editor_v0.20.19_Windows_x64.zip)** — the current packaged build.
+- **[Release page](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.19)** — release information and assets.
+- **[SHA-256 checksum](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.19/SHA256SUMS.txt)** — verify your download.
 
-| Area | Controls described in the packaged guide |
-| --- | --- |
-| **Characters → Edit health, stamina & focus** | Ordinary capacities for Jason, Lucia, or both, using the 0–100 scale |
-| **Characters → Set workout levels** | Strength, Cardio, and Focus workout levels, from Level 1 to Level 4 |
-| **Characters → Health & armor** | Actual saved health and armor amounts |
-| **Bank / Max money** | Existing bank and money tools |
+<details>
+<summary><strong>Package details</strong></summary>
 
-The capacity scale is separate from actual saved health. **A capacity value of 100 does not mean that actual health is limited to 100 HP.**
+The ZIP includes `GTA_VI_Save_Editor.exe` and `README.txt`. Application source code is not included in the supplied package.
 
-## Changes in v0.20.19
+ZIP integrity, the Windows x64 executable format, and embedded version **0.20.19** were checked. The published archive matches the original package byte for byte. Windows launch and PS5 save loading were not tested during publication.
 
-According to the README included with the Windows package:
+**SHA-256**
 
-- Removed the built-in **999999 health** preset.
-- Removed experimental **999 stamina/focus capacity** options.
-- Retained **Level 1–4** workouts and **0–100** ordinary capacities.
-- Kept actual current health and its saved base maximum separate when changing capacities.
-- Preserved existing boosted values until the corresponding fields are edited.
-- Separated old capacity boosts in pending recovery so other pending groups can still be recovered.
-- Retained the existing bank, maximum-money, and armor tools.
+```text
+c515187cf30e6a43116f23d1063e1ef9ab4849c2d1db4437a7b3b4d507f82cce
+```
 
-## Verification
+</details>
 
-Publication checks confirmed that the ZIP is intact and contains a Windows x64 executable with embedded file and product version **0.20.19**.
+---
 
-**Windows launch and PS5 save loading were not tested during publication.** These package checks do not establish gameplay behavior. The packaged guide does not claim verified invincibility or permanent armor.
-
-## Package contents and source
-
-The Windows ZIP contains:
-
-- `GTA_VI_Save_Editor.exe`
-- `README.txt`
-
-This repository currently distributes the supplied compiled Windows package and its documentation. Application source code was not included in the supplied ZIP. No personal save or game EBOOT is included as an archive entry.
+<p align="center">GTA VI PS5 Save Editor &nbsp; · &nbsp; <a href="https://github.com/alsharfa">alsharfa</a></p>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="640" viewBox="790 0 650 640" role="img" aria-labelledby="title desc">
+  <title id="title">GTA VI PS5 Save Editor</title>
+  <desc id="desc">Your story. Your save. A dark coastal banner with coral and cyan typography, a sunset, palms, and a large VI monogram.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11142c"/><stop offset=".58" stop-color="#191a38"/><stop offset="1" stop-color="#30203f"/></linearGradient>
+    <linearGradient id="titleInk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffc0ad"/><stop offset=".5" stop-color="#ff8abc"/><stop offset="1" stop-color="#ae9bff"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc69b"/><stop offset=".52" stop-color="#ff8ebd"/><stop offset="1" stop-color="#a870cd"/></linearGradient>
+    <linearGradient id="viInk" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff5e9"/><stop offset=".55" stop-color="#ffb8d6"/><stop offset="1" stop-color="#c0b0ff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#e87aba" stop-opacity=".21"/><stop offset="1" stop-color="#e87aba" stop-opacity="0"/></radialGradient>
+    <clipPath id="frame"><rect x="1" y="1" width="1438" height="638" rx="32"/></clipPath>
+    <clipPath id="sunClip"><circle cx="1120" cy="269" r="184"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1440" height="640" fill="url(#sky)"/>
+    <ellipse cx="1115" cy="268" rx="490" ry="410" fill="url(#glow)"/>
+    <path d="M788 0h1v640h-1z" fill="#c7b5e4" opacity=".07"/>
+    <path d="M0 499C230 480 395 545 650 513s433-41 790 0v127H0Z" fill="#10172a"/>
+    <path d="M0 544c231-57 462 51 708 0s458-16 732 11" fill="none" stroke="#83d5e5" stroke-width="1.5" opacity=".18"/>
+    <path d="M0 571c275-62 423 42 726-1s466-11 714 11" fill="none" stroke="#83d5e5" stroke-width="1" opacity=".1"/>
+    <circle cx="1120" cy="269" r="184" fill="url(#sun)" opacity=".87"/>
+    <g clip-path="url(#sunClip)" fill="#24203d">
+      <path d="M920 331h410v7H920zm0 22h410v10H920zm0 27h410v14H920zm0 32h410v19H920zm0 37h410v24H920z"/>
+    </g>
+    <g fill="#0d1528" opacity=".96">
+      <path d="M1299 554c-6-122-18-219-43-300l12-1c40 91 55 193 63 301Z"/>
+      <path d="M1264 260c-57-81-106-80-148-54 51-13 88 10 148 54Z"/>
+      <path d="M1263 258c-14-78 22-114 73-126-31 26-52 67-73 126Z"/>
+      <path d="M1264 258c64-58 122-49 148-10-45-15-89-10-148 10Z"/>
+      <path d="M1263 258c71-12 102 21 111 69-32-30-65-53-111-69Z"/>
+      <path d="M1263 258c-46 18-74 57-72 103-23-56-6-97 72-103Z"/>
+      <path d="M1262 255c-56-32-104-16-121 15 40-13 79-20 121-15Z"/>
+    </g>
+    <g fill="#10162b" opacity=".66">
+      <path d="M855 541c6-71 9-131 4-190h7c10 65 12 128 12 190Z"/>
+      <path d="M863 355c-32-48-64-51-92-34 35-2 60 15 92 34Z"/>
+      <path d="M863 355c7-48 33-65 68-60-28 13-49 31-68 60Z"/>
+      <path d="M863 355c51-22 79-3 91 24-33-14-62-21-91-24Z"/>
+      <path d="M863 355c-29 4-47 27-47 56-16-35 2-60 47-56Z"/>
+    </g>
+    <text x="80" y="98" fill="#8ed9e8" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="4">PS5 SAVE EDITOR</text>
+    <rect x="80" y="125" width="63" height="4" rx="2" fill="#ff94c0"/>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="85" font-weight="900" letter-spacing="-3">
+      <text x="74" y="252" fill="#fff6ef">YOUR STORY.</text>
+      <text x="74" y="348" fill="url(#titleInk)">YOUR SAVE.</text>
+    </g>
+    <text x="80" y="408" fill="#d3cde0" font-family="Arial, Helvetica, sans-serif" font-size="25" letter-spacing=".2">Grand Theft Auto VI</text>
+    <text x="80" y="442" fill="#a6a6bc" font-family="Arial, Helvetica, sans-serif" font-size="20">A desktop companion for your decoded story saves.</text>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1">
+      <rect x="80" y="526" width="123" height="39" rx="19.5" fill="#ff97c3" fill-opacity=".1" stroke="#ff97c3" stroke-opacity=".38"/>
+      <text x="141.5" y="551" text-anchor="middle" fill="#ffc3dd">v0.20.19</text>
+      <rect x="216" y="526" width="166" height="39" rx="19.5" fill="#8ed9e8" fill-opacity=".07" stroke="#8ed9e8" stroke-opacity=".25"/>
+      <text x="299" y="551" text-anchor="middle" fill="#abe7ef">WINDOWS x64</text>
+    </g>
+    <text x="1093" y="354" text-anchor="middle" fill="#0d1026" opacity=".6" font-family="Arial Black, Arial, sans-serif" font-size="232" font-weight="900" font-style="italic" letter-spacing="-20">VI</text>
+    <text x="1089" y="344" text-anchor="middle" fill="url(#viInk)" stroke="#fff2f4" stroke-width="1" font-family="Arial Black, Arial, sans-serif" font-size="232" font-weight="900" font-style="italic" letter-spacing="-20">VI</text>
+    <text x="1102" y="464" text-anchor="middle" fill="#c7b4d1" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="5">SAVE EDITOR</text>
+    <path d="M1047 492h111" stroke="#ffa5c8" stroke-opacity=".45"/>
+    <circle cx="1016" cy="71" r="2" fill="#bde7ed" opacity=".5"/>
+    <circle cx="1350" cy="119" r="1.5" fill="#ffe2f3" opacity=".6"/>
+    <circle cx="921" cy="162" r="1.5" fill="#ffe2f3" opacity=".35"/>
+  </g>
+  <rect x="1" y="1" width="1438" height="638" rx="32" fill="none" stroke="#9293bc" stroke-opacity=".25" stroke-width="2"/>
+</svg>
