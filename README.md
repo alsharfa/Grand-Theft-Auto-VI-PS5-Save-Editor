@@ -7,25 +7,28 @@
 <p align="center">A Windows desktop editor for decoded GTA VI PS5 story saves.</p>
 
 <p align="center">
-  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.20/GTA_VI_Save_Editor_v0.20.20_Windows_x64.zip"><img src="docs/assets/download-windows.svg" alt="Download for Windows" height="56"></a>
+  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.21/GTA_VI_Save_Editor_v0.20.21_Windows_x64.zip"><img src="docs/assets/download-windows.svg" alt="Download for Windows" height="56"></a>
   &nbsp;
-  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.20"><img src="docs/assets/view-release.svg" alt="View release" height="56"></a>
+  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.21"><img src="docs/assets/view-release.svg" alt="View release" height="56"></a>
 </p>
 
-<p align="center"><strong>v0.20.20</strong> &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 31.7 MB ZIP</p>
+<p align="center"><strong>v0.20.21</strong> &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 32.0 MB ZIP</p>
 
 <p align="center"><a href="https://alsharfa.github.io/Grand-Theft-Auto-VI-PS5-Save-Editor/"><strong>Visit the website</strong></a></p>
 
 ---
 
-## A clearer way to manage your cars
+## Your cars, made simple
 
-- **Find a supported model** by name or model ID, with registration status and destination filters.
-- **Register or replace** using the save's available destinations. Duplicate models stay distinct by their exact registration ID.
-- **Review and undo queued changes**, including changes affecting both story slots, before saving a copy.
-- **Import complete donor registrations**, including models absent from the name dictionary. Unknown names appear as `Vehicle 0xXXXXXXXX`.
+Open **Vehicles** to see **Your cars**.
 
-A complete donor record and a compatible destination or replacement target are still required. A model ID alone cannot create a vehicle. [Read the v0.20.20 release notes](docs/releases/v0.20.20.md).
+- **Add a car** — choose from the cars available for your save.
+- **Replace…** — pick a new car for the saved car you selected.
+- **Remove…** — check the car and add its removal to your changes.
+
+Each change appears in **Changes waiting to save**, with **Undo** beside it. Finish with **Review & save copy…**. Technical IDs and extra tools are tucked under **Details** and **More options**.
+
+A complete vehicle record and compatible location are still required. [Read the v0.20.21 guide](docs/releases/v0.20.21.md).
 
 ## Ready in three steps
 
@@ -48,10 +51,10 @@ A complete donor record and a compatible destination or replacement target are s
 
 ## Downloads & links
 
-- **[Windows x64 download](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.20/GTA_VI_Save_Editor_v0.20.20_Windows_x64.zip)** — the packaged desktop editor, 31.7 MB.
-- **[Source ZIP](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.20/GTA_VI_Save_Editor_v0.20.20_Source.zip)** — maintained source and build notes, 56.1 MB.
-- **[Release page](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.20)** — release information and assets.
-- **[SHA-256 checksums](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.20/SHA256SUMS.txt)** — verify the Windows and source downloads.
+- **[Windows x64 download](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.21/GTA_VI_Save_Editor_v0.20.21_Windows_x64.zip)** — the packaged desktop editor, 32.0 MB.
+- **[Source ZIP](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.21/GTA_VI_Save_Editor_v0.20.21_Source.zip)** — maintained source and build notes, 56.1 MB.
+- **[Release page](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.21)** — release information and assets.
+- **[SHA-256 checksums](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.21/SHA256SUMS.txt)** — verify the Windows and source downloads.
 
 <details>
 <summary><strong>Package details</strong></summary>
@@ -60,24 +63,24 @@ Run `GTA_VI_Save_Editor.exe` from the extracted Windows package. The separate **
 
 Use the attached **Source ZIP** for application source. GitHub's automatic **Source code** archives contain this repository's website and documentation.
 
-Validation: **185 Node tests passed** (38 optional skips), **73 top-level Go tests passed** (32 optional skips), and **81 Rust tests passed**. The vehicle manager passed desktop and mobile Chromium checks, and the rebuilt worker passed registration, replacement and read-back integration checks. These checks do not establish in-game compatibility. The Windows application was compiled but not launched; PS5 loading, gameplay acceptance and persistence were not tested.
+This release simplifies the vehicle interface and retains the existing registration checks and save writers. The [release notes](docs/releases/v0.20.21.md) describe the validation scope. Windows application launch and PS5 loading, gameplay acceptance and persistence have not been tested for this build.
 
 **Windows ZIP · SHA-256**
 
 ```text
-0103dd8123bb09db8add3691ca47cdfaacf60bf8de1df0db361e4578cdc2479f
+0936c8825a12e917e27113b7a15b0a31e75a131cac8d76c7712f836ee7689503
 ```
 
 **Source ZIP · SHA-256**
 
 ```text
-7aec9552ef4bbd955b86bc92b1e9eb3a49ae5087e336b79176854ab0ced9e4e4
+ac78c53382c5c2d868ccf9155855d0252c2e7428142d73532a4e5bc87523d14d
 ```
 
 **Windows executable · SHA-256**
 
 ```text
-5994c7a97ba0119b4940d7872648cea3a52a6076c16043154e6bd8ae5f7e4812
+ad8637189d2e130e6eda1b2fc3970c8ad02fd830cc3f98838b8246ea6aa61637
 ```
 
 </details>

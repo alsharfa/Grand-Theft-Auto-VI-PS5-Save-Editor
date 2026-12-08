@@ -47,7 +47,7 @@
     <text x="80" y="442" fill="#a6a6bc" font-family="Arial, Helvetica, sans-serif" font-size="20">A desktop companion for your decoded story saves.</text>
     <g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1">
       <rect x="80" y="526" width="123" height="39" rx="19.5" fill="#ff97c3" fill-opacity=".1" stroke="#ff97c3" stroke-opacity=".38"/>
-      <text x="141.5" y="551" text-anchor="middle" fill="#ffc3dd">v0.20.20</text>
+      <text x="141.5" y="551" text-anchor="middle" fill="#ffc3dd">v0.20.21</text>
       <rect x="216" y="526" width="166" height="39" rx="19.5" fill="#8ed9e8" fill-opacity=".07" stroke="#8ed9e8" stroke-opacity=".25"/>
       <text x="299" y="551" text-anchor="middle" fill="#abe7ef">WINDOWS x64</text>
     </g>

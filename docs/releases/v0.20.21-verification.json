@@ -1,0 +1,138 @@
+{
+  "version": "0.20.21",
+  "result": "passed",
+  "application_bytes": 35319387,
+  "application_sha256": "ad8637189d2e130e6eda1b2fc3970c8ad02fd830cc3f98838b8246ea6aa61637",
+  "engine_sha256": "1deb1a3de0ecff3015ae554347490ab5adb497ee0fbb892e56ddc11dc1f3c2c2",
+  "launcher_bytes": 6539776,
+  "launcher_sha256": "8fc4514bb5c3c2039d9fe5fee70bdb06344e2cd79fc33faffe82ad79c42e6203",
+  "launcher_matches_vendor": true,
+  "payload_bytes": 28779555,
+  "payload_sha256": "a97fb1ed69b6713769a05423a91cb44fc94f9f61b7889e5e1e6d9f574a1afbb9",
+  "footer_digest": "passed",
+  "zip_members_and_crc": "passed",
+  "members": [
+    {
+      "name": "GTA VI Save Editor.exe",
+      "bytes": 37278208,
+      "sha256": "1deb1a3de0ecff3015ae554347490ab5adb497ee0fbb892e56ddc11dc1f3c2c2"
+    },
+    {
+      "name": "focus_repair.dll",
+      "bytes": 1100288,
+      "sha256": "dbf1689c7dc5ffb3d0e19329d6bd22b7618a0ab82643d47ce39d2fc97717e682",
+      "unchanged_vendor_input": true
+    },
+    {
+      "name": "WebView2Loader.dll",
+      "bytes": 160880,
+      "sha256": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5",
+      "unchanged_vendor_input": true
+    },
+    {
+      "name": "story-worker.exe",
+      "bytes": 4065792,
+      "sha256": "88af624c7c15d9d2a87355f94d9671c415bf43cc32532c2ac698b8c024fcc52e",
+      "unchanged_vendor_input": true
+    }
+  ],
+  "embedded_ui_assets": 487,
+  "all_embedded_ui_assets_match_source": true,
+  "outer_pe": {
+    "machine": "AMD64",
+    "format": "PE32+",
+    "subsystem": "Windows GUI",
+    "versions": [
+      {
+        "resource_path": [
+          16,
+          1,
+          1033
+        ],
+        "fixed_file_version": "0.20.21.0",
+        "fixed_product_version": "0.20.21.0",
+        "strings": {
+          "FileVersion": "0.20.21",
+          "ProductVersion": "0.20.21"
+        }
+      }
+    ]
+  },
+  "all_five_image_layouts": "passed",
+  "windows_execution": "not tested",
+  "ps5_loading_and_gameplay": "not tested",
+  "checked_date": "2026-12-08",
+  "interface_validation": {
+    "focused_javascript_checks": {
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unit_suites": [
+      "tests/test_vehicle_catalogue_bridge.cjs",
+      "tests/test_vehicle_removal.cjs",
+      "tests/vehicle-files.test.cjs",
+      "tests/test_vehicle_registration_ui.cjs"
+    ],
+    "browser": "Chrome for Testing 158.0.8127.107 on Linux",
+    "saved_car_view": {
+      "viewports": [
+        "390x780",
+        "1060x780"
+      ],
+      "result": "passed"
+    },
+    "add_replace_dialog": {
+      "viewports": [
+        "390x640",
+        "1060x780"
+      ],
+      "result": "passed"
+    },
+    "page_errors": 0,
+    "horizontal_overflow": false,
+    "coverage": [
+      "simple default controls and optional technical details",
+      "exact duplicate-car registration and story-slot targeting",
+      "add, replace and eligible removal",
+      "individual Undo and both-slot Undo",
+      "same-car replacement/removal conflict protection",
+      "original-file fingerprint and cargo restrictions",
+      "export close guards, cancellation and retry",
+      "source report recovery and pending character-edit protection",
+      "explicit choice when multiple or experimental destinations are available",
+      "expanded More options keeps dialog footer reachable"
+    ],
+    "scope": "Browser tests use controlled native reports and do not execute the Windows application."
+  },
+  "build": {
+    "launcher_go_version": "1.23.12",
+    "launcher_rebuilt": true,
+    "story_worker": "Unchanged from v0.20.20; no new Go/Rust backend suite run is claimed.",
+    "native_host": "Pinned runtime input; historical host source does not reproduce this later binary."
+  },
+  "reproducibility": {
+    "source_archive": "GTA_VI_Save_Editor_v0.20.21_Source.zip",
+    "command": "python3 build.py --bundled-launcher --verify-release",
+    "expected_executable_sha256": "ad8637189d2e130e6eda1b2fc3970c8ad02fd830cc3f98838b8246ea6aa61637",
+    "result": "passed: the extracted source archive produces the identical executable"
+  },
+  "artifacts": {
+    "GTA_VI_Save_Editor_v0.20.21_Windows_x64.zip": {
+      "bytes": 31959356,
+      "sha256": "0936c8825a12e917e27113b7a15b0a31e75a131cac8d76c7712f836ee7689503"
+    },
+    "GTA_VI_Save_Editor_v0.20.21_Source.zip": {
+      "bytes": 56072201,
+      "sha256": "ac78c53382c5c2d868ccf9155855d0252c2e7428142d73532a4e5bc87523d14d"
+    },
+    "GTA_VI_Save_Editor.exe": {
+      "bytes": 35319387,
+      "sha256": "ad8637189d2e130e6eda1b2fc3970c8ad02fd830cc3f98838b8246ea6aa61637"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 304,
+      "sha256": "237079a0be9749993646064a4a38aaf8e7a9d9702bd91aeb5005a9fbaf04c9d0"
+    }
+  }
+}
