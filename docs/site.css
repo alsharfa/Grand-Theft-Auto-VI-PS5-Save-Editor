@@ -112,6 +112,8 @@ h1 > span { color: var(--pink); }
 .release-meta li + li { border-left: 1px solid #42495c; margin-left: 13px; padding-left: 13px; }
 .release-meta a { color: var(--cyan); text-decoration: underline; text-decoration-color: rgba(164, 232, 241, .45); text-underline-offset: 4px; }
 .release-meta a:hover { text-decoration-color: currentColor; }
+.release-highlight { max-width: 48ch; margin-top: 24px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.release-highlight a { color: var(--cyan); text-underline-offset: 4px; }
 .hero-art {
   position: relative;
   isolation: isolate;
@@ -146,7 +148,7 @@ h2 { max-width: 20ch; font-size: clamp(30px, 3.5vw, 43px); font-weight: 750; lin
 .download-grid { display: grid; grid-template-columns: 1.28fr 1fr; gap: 20px; }
 .download-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 30px 32px 32px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .download-card-primary { border-color: rgba(255, 154, 200, .25); background: radial-gradient(ellipse at top right, rgba(178, 83, 142, .14), transparent 80%), #13192b; }
-.download-card-checksum { background: radial-gradient(ellipse at bottom right, rgba(83, 159, 178, .08), transparent 80%), #101829; }
+.download-card-source { background: radial-gradient(ellipse at bottom right, rgba(83, 159, 178, .08), transparent 80%), #101829; }
 .card-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 26px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .version-pill, .format-pill { display: inline-block; padding: 5px 11px; border: 1px solid rgba(255, 154, 200, .27); border-radius: 20px; color: #ffc1dc; font-size: 13px; font-weight: 650; }
 .format-pill { border-color: rgba(164, 232, 241, .22); color: var(--cyan); }
@@ -154,6 +156,8 @@ h2 { max-width: 20ch; font-size: clamp(30px, 3.5vw, 43px); font-weight: 750; lin
 .download-card p { margin-bottom: 30px; color: var(--muted); }
 .download-card .button { margin-top: auto; }
 .file-meta { display: inline-block; margin-top: 8px; font-size: 14px; color: #c9bbd2; }
+.download-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 17px; }
+.download-links .text-link { font-size: 14px; }
 
 .package-details { margin-top: 22px; border: 1px solid var(--border); border-radius: 15px; background: rgba(14, 22, 39, .6); }
 .package-details summary { position: relative; display: flex; align-items: center; min-height: 68px; padding: 18px 59px 18px 24px; border-radius: 14px; color: #d7dff1; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }

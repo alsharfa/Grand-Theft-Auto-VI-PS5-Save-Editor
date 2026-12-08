@@ -1,0 +1,134 @@
+{
+  "version": "0.20.20",
+  "validation_date": "2026-12-08",
+  "application": {
+    "bytes": 35315969,
+    "sha256": "5994c7a97ba0119b4940d7872648cea3a52a6076c16043154e6bd8ae5f7e4812",
+    "architecture": "Windows x64",
+    "interface_version": "0.20.20"
+  },
+  "launcher_sha256": "ba16395048e516624493d98e7d4cb18cda45053c48016b5bdc619c85215ce93c",
+  "engine_sha256": "4e7712c0abd461ea9da21e8a09153b78844382e0f4bbc7371fbde0c27fcab253",
+  "story_worker_sha256": "88af624c7c15d9d2a87355f94d9671c415bf43cc32532c2ac698b8c024fcc52e",
+  "bundled_files": [
+    {
+      "name": "GTA VI Save Editor.exe",
+      "bytes": 37276672,
+      "sha256": "4e7712c0abd461ea9da21e8a09153b78844382e0f4bbc7371fbde0c27fcab253",
+      "modified_from_vendor": "current interface embedded; native host remains pinned"
+    },
+    {
+      "name": "focus_repair.dll",
+      "bytes": 1100288,
+      "sha256": "dbf1689c7dc5ffb3d0e19329d6bd22b7618a0ab82643d47ce39d2fc97717e682",
+      "matches_vendor": true
+    },
+    {
+      "name": "WebView2Loader.dll",
+      "bytes": 160880,
+      "sha256": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5",
+      "matches_vendor": true
+    },
+    {
+      "name": "story-worker.exe",
+      "bytes": 4065792,
+      "sha256": "88af624c7c15d9d2a87355f94d9671c415bf43cc32532c2ac698b8c024fcc52e",
+      "matches_vendor": true
+    }
+  ],
+  "bundle_footer_digest": "passed",
+  "bundle_zip_crc": "passed",
+  "build_resource_readback": {
+    "assets": 487,
+    "result": "all transformed source assets matched during build"
+  },
+  "node": {
+    "passed": 185,
+    "optional_skipped": 38,
+    "failed": 0
+  },
+  "go": {
+    "top_level_passed": 73,
+    "optional_skipped": 32,
+    "passing_events_including_subtests": 183,
+    "failed": 0
+  },
+  "rust_worker": {
+    "passed": 81,
+    "failed": 0,
+    "ignored": 0
+  },
+  "browser": {
+    "vehicle_manager": [
+      "390x640 passed",
+      "1060x780 passed"
+    ],
+    "saved_vehicle_actions": [
+      "390px passed",
+      "1060px passed"
+    ],
+    "page_errors": 0
+  },
+  "worker_integration": {
+    "current_catalogue_models": 57,
+    "catalogue_placements": 105,
+    "complete_unnamed_donor": "passed",
+    "exact_body_and_crc_preservation": "passed",
+    "non_default_garage_id": "passed",
+    "replacement_identity_preservation": "passed",
+    "final_readback": "passed",
+    "unrelated_story_blocks": "unchanged",
+    "original_input": "unchanged",
+    "stale_and_conflicting_changes": "rejected",
+    "invalid_catalogue": "rejected",
+    "ipc_catalogue_path": "rejected"
+  },
+  "source_package_audit": {
+    "complete_personal_saves": "none",
+    "game_eboot": "none",
+    "detected_credentials": "none",
+    "build_outputs_and_caches": "excluded"
+  },
+  "reproduction": {
+    "command": "python build.py --bundled-launcher --verify-release",
+    "expected_sha256": "5994c7a97ba0119b4940d7872648cea3a52a6076c16043154e6bd8ae5f7e4812",
+    "reference_zlib": "1.3.2",
+    "result_location": "GitHub v0.20.20 release notes",
+    "result": "passed: fresh source ZIP extraction produced the exact published EXE SHA-256"
+  },
+  "platform_limits": {
+    "windows_application_launch": "not tested",
+    "ps5_loading_gameplay_and_persistence": "not tested",
+    "synthetic_fixtures": "file-format behavior only; not proof of game acceptance"
+  },
+  "independent_package_validation": {
+    "embedded_resources_compared": 487,
+    "all_resources_exact": true,
+    "all_five_pe_layouts": "passed",
+    "outer_version": "0.20.20.0",
+    "worker_external_mingw_runtime": "not required",
+    "final_packaged_catalogue_test": "passed",
+    "final_packaged_unnamed_donor_test": "passed",
+    "final_packaged_non_default_garage_test": "passed",
+    "pinned_inner_host_resource_version": "0.16.5 (historical host metadata retained)"
+  },
+  "release_assets": [
+    {
+      "name": "GTA_VI_Save_Editor_v0.20.20_Windows_x64.zip",
+      "bytes": 31704648,
+      "sha256": "0103dd8123bb09db8add3691ca47cdfaacf60bf8de1df0db361e4578cdc2479f",
+      "files": 31
+    },
+    {
+      "name": "GTA_VI_Save_Editor_v0.20.20_Source.zip",
+      "bytes": 56061815,
+      "sha256": "7aec9552ef4bbd955b86bc92b1e9eb3a49ae5087e336b79176854ab0ced9e4e4",
+      "files": 842
+    }
+  ],
+  "website_layout_checks": [
+    "360x780 passed",
+    "768x900 passed",
+    "1440x1000 passed"
+  ]
+}
