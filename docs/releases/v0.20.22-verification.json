@@ -1,0 +1,205 @@
+{
+  "version": "0.20.22",
+  "checked_date": "2026-12-09",
+  "result": "passed",
+  "application_bytes": 36149533,
+  "application_sha256": "9d1a94c12ab0ddb24d6af59410e4061f620d8a0a21a1ee148e16c43787a2a06e",
+  "engine_sha256": "cb91d77f811950d3e91e207562f99b299a8fd37fe3a77643a738f21daf73309a",
+  "launcher_bytes": 6539776,
+  "launcher_sha256": "636992f8fe72930f6b57fd56d255fda9028e2292e67199c2b882ed2bf5ffe5c7",
+  "launcher_matches_vendor": true,
+  "payload_bytes": 29609701,
+  "payload_sha256": "ea1b586967d35f4410ae11cf6d7e846312db9d80304b9d9867dba529f892c5db",
+  "footer_digest": "passed",
+  "zip_members_and_crc": "passed",
+  "members": [
+    {
+      "name": "GTA VI Save Editor.exe",
+      "bytes": 38242304,
+      "sha256": "cb91d77f811950d3e91e207562f99b299a8fd37fe3a77643a738f21daf73309a",
+      "unchanged_vendor_input": false
+    },
+    {
+      "name": "focus_repair.dll",
+      "bytes": 1100288,
+      "sha256": "dbf1689c7dc5ffb3d0e19329d6bd22b7618a0ab82643d47ce39d2fc97717e682",
+      "unchanged_vendor_input": true
+    },
+    {
+      "name": "WebView2Loader.dll",
+      "bytes": 160880,
+      "sha256": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5",
+      "unchanged_vendor_input": true
+    },
+    {
+      "name": "story-worker.exe",
+      "bytes": 4065792,
+      "sha256": "88af624c7c15d9d2a87355f94d9671c415bf43cc32532c2ac698b8c024fcc52e",
+      "unchanged_vendor_input": true
+    }
+  ],
+  "embedded_ui_assets": 487,
+  "all_embedded_ui_assets_match_source": true,
+  "outer_pe": {
+    "machine": "AMD64",
+    "format": "PE32+",
+    "subsystem": "Windows GUI",
+    "fixed_file_version": "0.20.22.0",
+    "fixed_product_version": "0.20.22.0",
+    "string_file_version": "0.20.22",
+    "string_product_version": "0.20.22"
+  },
+  "all_five_image_layouts": "passed",
+  "native_code_unchanged_except_verified_catalogue_address": true,
+  "import_relocation_and_vehicle_catalogue_bytes_unchanged": true,
+  "additional_ui_section": {
+    "name": ".uiextra",
+    "bytes": 1103399
+  },
+  "windows_execution": "not tested",
+  "ps5_loading_and_gameplay": "not tested",
+  "build": {
+    "launcher_go_version": "1.23.12",
+    "launcher_rebuilt": true,
+    "story_worker": "Unchanged from v0.20.20; no new Go/Rust backend suite run is claimed.",
+    "native_host": "Pinned runtime input; historical host source does not reproduce this later binary."
+  },
+  "database": {
+    "checked_date": "2026-12-09",
+    "game_guide_records": 10978,
+    "categories": {
+      "weapons": 208,
+      "vehicles": 560,
+      "collectibles": 2655,
+      "locations": 7161,
+      "missions": 198,
+      "challenges": 80,
+      "cheats": 61,
+      "trophies": 55
+    },
+    "unique_weapons": 127,
+    "static_save_catalogue_records": 40035,
+    "added_reference_only_definitions": 13832,
+    "clarified_existing_labels": 754,
+    "existing_record_identity_and_permission_preserved": 26203,
+    "reference_data_sha256": "ddc458e4a7610670afe8f2002a6152db48dafac57060cdec080821ecead15ff1",
+    "save_catalogue_sha256": "93954452351b5516a1762cbc1cf918a6b42c12d76b9163f2d6906cd3ad091bb0",
+    "hash_database_revision": "66a512b7943ac226c3d1a6764b65f2f2eeac1410",
+    "complete_game_database_claimed": false,
+    "scope": "Every record in the selected source snapshots is represented; game-wide completeness and unsupported writes are not claimed."
+  },
+  "interface_validation": {
+    "focused_checks": {
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0
+    },
+    "suites": {
+      "tests/test_game_reference.cjs": 6,
+      "tests/test_public_database.cjs": 4,
+      "tests/test_public_database_import.py": 11,
+      "tests/test_hash_catalog_refresh.py": 15,
+      "tests/test_ui_resource_section.py": 6
+    },
+    "browser": "Chrome for Testing 159.0.8154.59",
+    "viewports": [
+      {
+        "width": 1060,
+        "height": 780,
+        "status": "PASS"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "status": "PASS"
+      }
+    ],
+    "source_ui": "passed",
+    "extracted_production_ui": "passed",
+    "javascript_errors": [],
+    "external_requests": [],
+    "coverage": [
+      "All eight published categories reachable",
+      "Search including case-insensitive matching and empty results",
+      "Pagination",
+      "Explicit unique-weapon filter",
+      "Damage rating order and /10 units",
+      "Null statistics render Not published",
+      "Mission names hidden until spoilers enabled, hidden again when disabled",
+      "HTTPS source and licence links with noopener noreferrer",
+      "Guide interaction with browser network disabled after package load",
+      "No unexpected external requests or JavaScript errors",
+      "Visible search focus and Ctrl+F in each mode",
+      "Same-ID reference-only supplies and vehicle rows have no save action",
+      "Reference-only rows excluded by editable and in-inventory filters",
+      "Direct native item-catalog-search switches to Save items",
+      "Native Adrenaline addition queues exact manual/supplies/stack-1-dfb35a06-11b52f05/2 edit",
+      "Mode switch preserves pending native edit",
+      "No horizontal overflow and all major controls remain within each viewport"
+    ],
+    "production_native_fixture_counts": {
+      "viewport_runs": 2,
+      "controlled_save_opens": 2,
+      "same_id_reference_guard_cards": 4,
+      "valid_native_quantity_drafts": 2,
+      "native_export_calls": 0,
+      "native_executable_runs": 0
+    },
+    "production_resource_sha256": {
+      "index.html": "74f3b6c266fd05b935455e6ab1af5f950b03c6ae47288d1812113540326033b2",
+      "app.js": "d7698384b4908f9dc87d41e168a54ed3f626de5cf9944e6aca3ddf14d9a1230c",
+      "catalog.js": "58af3bfbd9462fc8de060dbcdacffdcddcbd7dcea077f9478a39e3d51f166111",
+      "catalog.css": "eea43c7e53af2023cf966db81f0177a5fe0f3719972abe0da815dd21c051d129",
+      "item-data.js": "93954452351b5516a1762cbc1cf918a6b42c12d76b9163f2d6906cd3ad091bb0"
+    },
+    "scope": "Controlled native reports; browser checks do not execute the Windows application or test PS5 gameplay."
+  },
+  "vehicle_registration": {
+    "models": 57,
+    "model_and_location_choices": 105,
+    "new_compatible_presets": 0,
+    "audited_upstream_revision": "1ce831edcaaba47e45a57733a44b97c83ffeb064",
+    "finding": "Published additional vehicle bodies lack the complete compatible registration and placement records required by this writer."
+  },
+  "reproducibility": {
+    "source_archive": "GTA_VI_Save_Editor_v0.20.22_Source.zip",
+    "command": "python3 build.py --bundled-launcher --verify-release",
+    "expected_executable_sha256": "9d1a94c12ab0ddb24d6af59410e4061f620d8a0a21a1ee148e16c43787a2a06e",
+    "result": "passed: the extracted source archive produces the identical executable"
+  },
+  "artifacts": [
+    {
+      "name": "GTA_VI_Save_Editor_v0.20.22_Windows_x64.zip",
+      "bytes": 32875917,
+      "sha256": "3cb2e57964ac7bf025b835cf04281e155463ec8be0e7bdcb0acb2167e92ea668"
+    },
+    {
+      "name": "GTA_VI_Save_Editor_v0.20.22_Source.zip",
+      "bytes": 57025496,
+      "sha256": "8abb6a05f013f7841fdc541f761cf918ca92568957a54eb0763f5600da1506b4"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 304,
+      "sha256": "9d2af2cb261abc1fdd7589ad19af02e0965ee2ef9fbd650c176764e193a7cb8f"
+    },
+    {
+      "name": "GTA_VI_Save_Editor.exe",
+      "bytes": 36149533,
+      "sha256": "9d1a94c12ab0ddb24d6af59410e4061f620d8a0a21a1ee148e16c43787a2a06e"
+    }
+  ],
+  "source_zip_members": 866,
+  "windows_zip_members": 102,
+  "website_validation": {
+    "viewports": [
+      "390x844",
+      "1440x1000"
+    ],
+    "horizontal_overflow": false,
+    "download_buttons": 3,
+    "anchor_targets_resolve": true,
+    "page_errors": 0,
+    "failed_asset_requests": 0
+  }
+}
