@@ -7,20 +7,30 @@
 <p align="center">A Windows desktop editor for decoded GTA VI PS5 story saves.</p>
 
 <p align="center">
-  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.22/GTA_VI_Save_Editor_v0.20.22_Windows_x64.zip"><img src="docs/assets/download-windows.svg" alt="Download for Windows" height="56"></a>
+  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.23/GTA_VI_Save_Editor_v0.20.23_Windows_x64.zip"><img src="docs/assets/download-windows.svg" alt="Download for Windows" height="56"></a>
   &nbsp;
-  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.22"><img src="docs/assets/view-release.svg" alt="View release" height="56"></a>
+  <a href="https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.23"><img src="docs/assets/view-release.svg" alt="View release" height="56"></a>
 </p>
 
-<p align="center"><strong>v0.20.22</strong> &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 32.88 MB ZIP</p>
+<p align="center"><strong>v0.20.23</strong> &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 32.96 MB ZIP</p>
 
 <p align="center"><a href="https://alsharfa.github.io/Grand-Theft-Auto-VI-PS5-Save-Editor/"><strong>Visit the website</strong></a></p>
 
 ---
 
+## Collections, at a glance
+
+**v0.20.23** adds a visual **Collections** screen inspired by the game's menu. Choose one story slot, select a category and open a tile for its details.
+
+- **Collectible cards** — 20 community reference families, with the separate saved card-set checklist alongside them.
+- **WAiNK locations** — 128 map references, with the saved checklist percentage shown separately.
+- **Exploration** — eight groups covering magazines, bottles, flamingos, street art, doubloons, book swaps, watches and basketball hoops.
+
+The view keeps **saved progress**, **pending changes** and **Unknown** status clear. Supported bottle and magazine edits enter the established review-and-save-copy workflow. **Saved fields & cheats** opens the existing controls; **Back to collections** returns to the visual view. [Read the Collections release notes](docs/releases/v0.20.23.md).
+
 ## Expanded game database
 
-**v0.20.22** adds a compact, offline **Game guide** with **10,978 entries**. Open **Game database**, choose a category and search a name. Open a result for its available details and source link.
+The compact, offline **Game guide** includes **10,978 entries**. Open **Game database**, choose a category and search a name. Open a result for its available details and source link.
 
 - **208 weapons**, including **127 explicitly identified unique variants** such as Assassin Nipper .38. Use **Unique weapons only**, then compare published damage, accuracy or range ratings, magazine size and prices.
 - **560 vehicles**, with performance ratings, top speed in mph and seat counts where the source supplies them.
@@ -30,7 +40,7 @@
 
 Switch to **Save items** for the established inventory, wardrobe and supported save edits. Its static catalogue expands to **40,035 records**, with **13,832 new reference-only definitions** and **754 clearer existing labels**. Reference entries do not grant unsupported writes.
 
-The package includes all records from the selected source snapshots checked on **9 December 2026**. It does not guarantee that every game item is documented. [Read coverage, sources and release notes](docs/releases/v0.20.22.md).
+The package includes all records from the selected source snapshots checked on **9 December 2026**. It does not guarantee that every game item is documented. [Read database coverage and sources](docs/releases/v0.20.22.md).
 
 ## Your cars, made simple
 
@@ -65,10 +75,10 @@ A complete vehicle record and compatible location are still required. The bundle
 
 ## Downloads & links
 
-- **[Windows x64 download](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.22/GTA_VI_Save_Editor_v0.20.22_Windows_x64.zip)** — the packaged desktop editor, 32.88 MB.
-- **[Source ZIP](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.22/GTA_VI_Save_Editor_v0.20.22_Source.zip)** — maintained source and build notes, 57.03 MB.
-- **[Release page](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.22)** — release information and assets.
-- **[SHA-256 checksums](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.22/SHA256SUMS.txt)** — verify the Windows and source downloads.
+- **[Windows x64 download](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.23/GTA_VI_Save_Editor_v0.20.23_Windows_x64.zip)** — the packaged desktop editor, 32.96 MB.
+- **[Source ZIP](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.23/GTA_VI_Save_Editor_v0.20.23_Source.zip)** — maintained source and build notes, 57.10 MB.
+- **[Release page](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/tag/v0.20.23)** — release information and assets.
+- **[SHA-256 checksums](https://github.com/alsharfa/Grand-Theft-Auto-VI-PS5-Save-Editor/releases/download/v0.20.23/SHA256SUMS.txt)** — verify the Windows and source downloads.
 
 <details>
 <summary><strong>Package details</strong></summary>
@@ -77,24 +87,24 @@ Run `GTA_VI_Save_Editor.exe` from the extracted Windows package. The separate **
 
 Use the attached **Source ZIP** for application source. GitHub's automatic **Source code** archives contain this repository's website and documentation.
 
-This release expands reference coverage and preserves the existing save-edit permissions and registration checks. The [release notes](docs/releases/v0.20.22.md) describe the validation scope. Windows application launch and PS5 loading, gameplay acceptance and persistence have not been tested for this build.
+This release adds the Collections view and preserves existing save-edit permissions and vehicle registration checks. The 20 reference card families are not the saved 15-set checklist, and the 128 WAiNK references are not a saved discovery count. Individual card/location mappings remain unknown. The [release notes](docs/releases/v0.20.23.md) describe the validation scope. Windows application launch and PS5 loading, gameplay acceptance and persistence have not been tested for this build.
 
 **Windows ZIP · SHA-256**
 
 ```text
-3cb2e57964ac7bf025b835cf04281e155463ec8be0e7bdcb0acb2167e92ea668
+b3293a2eff43de4e3cbb10f362f3b4bb8416f854dee024f7cdc6fb5320798013
 ```
 
 **Source ZIP · SHA-256**
 
 ```text
-8abb6a05f013f7841fdc541f761cf918ca92568957a54eb0763f5600da1506b4
+8df91a6b092df2820e16df168a88a8b4e76d77810ae93f790aa6f23a7601ad70
 ```
 
 **Windows executable · SHA-256**
 
 ```text
-9d1a94c12ab0ddb24d6af59410e4061f620d8a0a21a1ee148e16c43787a2a06e
+c84098aebfa2459b4c9b281c9a134b5aa4ddd592bd43738ab3ac680a606bbb13
 ```
 
 </details>

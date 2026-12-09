@@ -1,0 +1,313 @@
+{
+  "version": "0.20.23",
+  "release": "Collections",
+  "date": "2026-12-09",
+  "status": "passed",
+  "verified_at_utc": "2026-12-09T16:03:13.818850+00:00",
+  "application": {
+    "name": "GTA_VI_Save_Editor.exe",
+    "bytes": 36168348,
+    "sha256": "c84098aebfa2459b4c9b281c9a134b5aa4ddd592bd43738ab3ac680a606bbb13"
+  },
+  "downloads": [
+    {
+      "name": "GTA_VI_Save_Editor_v0.20.23_Windows_x64.zip",
+      "bytes": 32964743,
+      "sha256": "b3293a2eff43de4e3cbb10f362f3b4bb8416f854dee024f7cdc6fb5320798013",
+      "files": 104
+    },
+    {
+      "name": "GTA_VI_Save_Editor_v0.20.23_Source.zip",
+      "bytes": 57103585,
+      "sha256": "8df91a6b092df2820e16df168a88a8b4e76d77810ae93f790aa6f23a7601ad70",
+      "files": 873
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 304,
+      "sha256": "1846e03eec99284af412e56915c44424ccedf1e727ff0b4619ce6691acd6b8ad"
+    }
+  ],
+  "tests": {
+    "collection_data": {
+      "passed": 20,
+      "failed": 0,
+      "command": "node --test tests/test_collections_data.cjs"
+    },
+    "ui_resource_sections": {
+      "passed": 6,
+      "failed": 0,
+      "command": "python3 -m unittest discover -s tests -p test_ui_resource_section.py -v"
+    },
+    "source_browser": {
+      "status": "passed",
+      "viewports": [
+        {
+          "width": 1060,
+          "height": 780,
+          "status": "PASS"
+        },
+        {
+          "width": 390,
+          "height": 780,
+          "status": "PASS"
+        }
+      ],
+      "test": "tests/test_collections_ui.py"
+    },
+    "embedded_browser": {
+      "status": "passed",
+      "viewports": [
+        {
+          "width": 1060,
+          "height": 780,
+          "status": "PASS"
+        },
+        {
+          "width": 390,
+          "height": 780,
+          "status": "PASS"
+        }
+      ],
+      "test": "tests/test_collections_ui.py --ui-dir <extracted-production-ui>",
+      "test_sha256": "8b826052348fbaf1a307ee167e832fd85885c282ad59df12df2118c1256e6477"
+    },
+    "website": {
+      "version": "0.20.23",
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844,
+          "result": "passed",
+          "horizontal_overflow": false,
+          "download_buttons": 3,
+          "collections_cards": 3,
+          "page_errors": [],
+          "failed_requests": [],
+          "external_requests": []
+        },
+        {
+          "width": 1440,
+          "height": 1000,
+          "result": "passed",
+          "horizontal_overflow": false,
+          "download_buttons": 3,
+          "collections_cards": 3,
+          "page_errors": [],
+          "failed_requests": [],
+          "external_requests": []
+        }
+      ],
+      "limits": "Local static website rendering; release download links checked by value without downloading unpublished assets.",
+      "browser": "159.0.8154.59",
+      "result": "passed"
+    },
+    "coverage": [
+      "Three tabs; all eight exploration groups; card group navigation on desktop and mobile",
+      "Saved Recorded, Unmarked and Unknown statuses; unknown native flags and missing rows remain Unknown",
+      "Saved bottle count stays 2 / 6 while individual and bulk changes are queued separately",
+      "Exact manual/autosave native category, key and string value for bottle and magazine actions",
+      "Six-bottle bulk action queues only changed flags; unavailable for incomplete native layout",
+      "Undo preserves unrelated Bank drafts and independently queued changes in the other story slot",
+      "Mark found clears a legacy queued reversal on an already saved-found bottle with a success announcement",
+      "Review Edit opens the exact native field in Saved fields & cheats and can return to Collections",
+      "Both-slot guard, empty report guard, busy-state guard and no new write actions for reference-only groups",
+      "Search, status filtering, entry pagination and Ctrl+F target",
+      "Card summary reports 4 / 15 completed sets separately from 20 community families",
+      "WAiNK summary reports 24.5% without treating map references as saved discoveries",
+      "No page errors or external network requests; scenarios run offline after local assets load",
+      "No page or Collections-view horizontal overflow at either viewport; final screenshots visually reviewed"
+    ]
+  },
+  "binary_checks": {
+    "portable_payload_crc_and_sha256": "passed",
+    "payload_members": [
+      {
+        "name": "GTA VI Save Editor.exe",
+        "size": 38260224,
+        "compressed_size": 27401224,
+        "crc32": "4388be03",
+        "sha256": "7576e19bb8522d7655e0170be93076c6342e4affe32aed58ef03c4a0af2455c7"
+      },
+      {
+        "name": "focus_repair.dll",
+        "size": 1100288,
+        "compressed_size": 514619,
+        "crc32": "e999a7e8",
+        "sha256": "dbf1689c7dc5ffb3d0e19329d6bd22b7618a0ab82643d47ce39d2fc97717e682"
+      },
+      {
+        "name": "WebView2Loader.dll",
+        "size": 160880,
+        "compressed_size": 80342,
+        "crc32": "51314bec",
+        "sha256": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5"
+      },
+      {
+        "name": "story-worker.exe",
+        "size": 4065792,
+        "compressed_size": 1631861,
+        "crc32": "dc21c570",
+        "sha256": "88af624c7c15d9d2a87355f94d9671c415bf43cc32532c2ac698b8c024fcc52e"
+      }
+    ],
+    "launcher": {
+      "size": 6539776,
+      "sha256": "7e43ee7fe2eccf2ad8995e9a6b14ef11ec6dc07b447330be45ae60531742b0ac",
+      "pinned_sha256": "7e43ee7fe2eccf2ad8995e9a6b14ef11ec6dc07b447330be45ae60531742b0ac",
+      "byte_identical_to_vendor": true
+    },
+    "outer_version": {
+      "fixed_file_version": "0.20.23.0",
+      "fixed_product_version": "0.20.23.0",
+      "string_table": "040904B0",
+      "strings": {
+        "FileDescription": "GTA VI Save Editor",
+        "FileVersion": "0.20.23",
+        "OriginalFilename": "GTA VI Save Editor.exe",
+        "ProductName": "GTA VI Save Editor",
+        "ProductVersion": "0.20.23"
+      }
+    },
+    "pe_images": [
+      {
+        "name": "outer-portable-executable",
+        "machine": "0x8664",
+        "optional_magic": "0x20b",
+        "adjacent_mapped_sections": true
+      },
+      {
+        "name": "GTA VI Save Editor.exe",
+        "machine": "0x8664",
+        "optional_magic": "0x20b",
+        "adjacent_mapped_sections": true
+      },
+      {
+        "name": "focus_repair.dll",
+        "machine": "0x8664",
+        "optional_magic": "0x20b",
+        "adjacent_mapped_sections": true
+      },
+      {
+        "name": "WebView2Loader.dll",
+        "machine": "0x8664",
+        "optional_magic": "0x20b",
+        "adjacent_mapped_sections": true
+      },
+      {
+        "name": "story-worker.exe",
+        "machine": "0x8664",
+        "optional_magic": "0x20b",
+        "adjacent_mapped_sections": true
+      }
+    ],
+    "unchanged_runtime_members": [
+      "focus_repair.dll",
+      "WebView2Loader.dll",
+      "story-worker.exe"
+    ],
+    "native_engine_comparison": {
+      "preserved_section_locations": [
+        ".text",
+        ".rdata",
+        ".data",
+        ".pdata",
+        ".tls",
+        ".rsrc",
+        ".reloc",
+        ".uipics",
+        ".fimport"
+      ],
+      "identical_sections": {
+        ".fimport": {
+          "size": 1024,
+          "sha256": "75a7e03db8a1186782922ab6e7c9c214d05dd4deb4050fdceeb5f0bdfc504e2b"
+        },
+        ".reloc": {
+          "size": 23040,
+          "sha256": "d4b7b79d0e2ac4e8a8a0f360ce019f71971572e1247712fc33ef6b520813d0a3"
+        },
+        ".vehdata": {
+          "size": 316928,
+          "sha256": "445a0469cf95fa9a2ae2e8fbc78ca8617133c4fa4f594acfc3b5e0ab07fec2eb"
+        }
+      },
+      "executable_sections": [
+        {
+          "name": ".text",
+          "size": 6775808,
+          "original_sha256": "4ae24903b956ea43fdecbf63b5ba8baaec53e0e0b0a35cee95849cb6f99d4a53",
+          "rebuilt_sha256": "347102057f4527b64a785c37e0afcd41cfe5a919c048107f2f48798c1b6cfbfa",
+          "normalized_sha256": "4ae24903b956ea43fdecbf63b5ba8baaec53e0e0b0a35cee95849cb6f99d4a53",
+          "changed_byte_rvas": [
+            "0x56582d",
+            "0x56582e"
+          ]
+        }
+      ],
+      "allowed_code_change": {
+        "rva": "0x56582c",
+        "size": 4,
+        "old_displacement": 26318800,
+        "new_displacement": 27441104
+      },
+      "new_read_only_section": {
+        "name": ".uiextra",
+        "virtual_size": 1121597,
+        "rva": 31977472,
+        "raw_size": 1121792,
+        "raw_offset": 36821504,
+        "characteristics": 1073741888
+      },
+      "catalogue_before": {
+        "name": ".vehdata",
+        "virtual_size": 316626,
+        "rva": 31977472,
+        "raw_size": 316928,
+        "raw_offset": 36821504,
+        "characteristics": 1073741888
+      },
+      "catalogue_after": {
+        "name": ".vehdata",
+        "virtual_size": 316626,
+        "rva": 33099776,
+        "raw_size": 316928,
+        "raw_offset": 37943296,
+        "characteristics": 1073741888
+      }
+    },
+    "embedded_resources": {
+      "count": 487,
+      "exact_inventory_match": true,
+      "all_decompressed_bytes_match_production_source_assets": true,
+      "total_uncompressed_size": 59865245
+    }
+  },
+  "source_archive_rebuild": {
+    "status": "passed",
+    "fresh_extraction": true,
+    "source_archive_sha256": "8df91a6b092df2820e16df168a88a8b4e76d77810ae93f790aa6f23a7601ad70",
+    "command": "python3 build.py --bundled-launcher --verify-release --output <rebuilt.exe>",
+    "byte_identical": true,
+    "rebuilt_executable_sha256": "c84098aebfa2459b4c9b281c9a134b5aa4ddd592bd43738ab3ac680a606bbb13",
+    "bytes": 36168348
+  },
+  "coverage_limits": {
+    "card_families": 20,
+    "card_labels": 300,
+    "saved_card_set_checklist_max": 15,
+    "waink_reference_locations": 128,
+    "waink_saved_metric": "percentage; per-location discovery unmapped",
+    "exploration_groups": 8,
+    "supported_new_view_actions": "Existing six bottle flags and eight magazine controls, only when validated in the selected save.",
+    "native_writer_changes": false,
+    "saved_and_pending_counts_separate": true,
+    "unknown_is_not_undiscovered": true
+  },
+  "limitations": [
+    "Browser tests use controlled synthetic native reports and do not execute the Windows native writer.",
+    "Windows application launch and PS5 loading, gameplay acceptance, persistence and trophy awards were not tested.",
+    "No personal save or game EBOOT is distributed."
+  ],
+  "detailed_report": "Windows ZIP: VERIFICATION.json; application Source ZIP: docs/collections-v0.20.23-verification.json"
+}
